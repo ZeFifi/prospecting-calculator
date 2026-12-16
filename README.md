@@ -82,13 +82,15 @@ Les tickets 02 et 03 peuvent avancer en parallèle, de même que la rédaction d
 
 ## Développement
 
-Les commandes seront disponibles une fois le ticket 01 terminé :
+Prérequis : Node (version dans `.nvmrc`) et pnpm (version épinglée par `packageManager` dans `package.json`, via Corepack ou `pnpm self-update`).
 
 ```sh
 pnpm install
 pnpm dev        # serveur local
 pnpm build      # site statique dans dist/
-pnpm test       # tests unitaires (Vitest)
-pnpm lint       # Biome
+pnpm preview    # sert dist/ en local
+pnpm test       # tests unitaires (Vitest, src/lib/**/*.test.ts)
+pnpm lint       # biome check .
+pnpm format     # applique les corrections Biome
 pnpm typecheck  # astro check
 ```
