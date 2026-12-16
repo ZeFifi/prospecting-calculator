@@ -35,6 +35,38 @@ export type Input = MissionEnd & {
 	dailyRate: number | undefined;
 };
 
+type PlanBase = {
+	today: IsoDate;
+	/** `missionEnd`, or `renewalDate` for a renewable mission. */
+	endDate: IsoDate;
+	/** Last day to open new conversations and still sign in time. */
+	latestOpen: IsoDate;
+	restartDate: IsoDate;
+	/** Monday of the restart week, never before today. */
+	restartShown: IsoDate;
+	signatureBy: IsoDate;
+	proposalsNeeded: number;
+	/** Probability of signing at least one of `proposalsNeeded` proposals, from 0 to 1. */
+	pAtLeastOne: number;
+	proposalsFor80: number;
+	convToOpen: number;
+	windowWeeks: number;
+	weeklyPace: number;
+};
+
+/** Euro amounts are `undefined` when no daily rate was given. */
+export type Plan = PlanBase &
+	(
+		| { state: "early" | "now"; costIfWait: number | undefined }
+		| {
+				state: "late";
+				delayDays: number;
+				gapDays: number;
+				costGap: number | undefined;
+		  }
+		| { state: "gap"; firstMissionBy: IsoDate }
+	);
+
 export type ValidationErrors = Partial<Record<FieldName, string>>;
 
 export type ValidationResult =
