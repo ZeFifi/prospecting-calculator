@@ -1,0 +1,25 @@
+{
+	"name": "prospecting-calculator",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.29.0",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"test": "vitest run",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"typecheck": "astro check"
+	},
+	"dependencies": {
+		"astro": "^7.5.1"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "^2.6.11",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
+	}
+}
