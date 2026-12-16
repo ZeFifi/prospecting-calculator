@@ -33,7 +33,7 @@ Tout le calcul se fait dans le navigateur : aucune donnée saisie n'est envoyée
 
 ## Site
 
-https://zefifi.github.io/prospecting-calculator/ (en ligne après le ticket 02).
+https://zefifi.github.io/prospecting-calculator/, déployé par GitHub Actions à chaque push sur `main` (`.github/workflows/deploy.yml`). Chaque pull request lance les mêmes vérifications (lint, typecheck, tests, build) sans déployer.
 
 ## État et feuille de route
 
