@@ -67,6 +67,15 @@ export type Plan = PlanBase &
 		| { state: "gap"; firstMissionBy: IsoDate }
 	);
 
+/** Detail of the `plan:computed` event the form dispatches on `document`. */
+export type PlanComputedDetail = { input: Input; plan: Plan };
+
+declare global {
+	interface DocumentEventMap {
+		"plan:computed": CustomEvent<PlanComputedDetail>;
+	}
+}
+
 export type ValidationErrors = Partial<Record<FieldName, string>>;
 
 export type ValidationResult =
