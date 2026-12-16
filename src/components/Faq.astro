@@ -1,0 +1,49 @@
+---
+/** Visible FAQ and its FAQPage JSON-LD, built from the same entries so they never drift apart. */
+const entries = [
+	{
+		question:
+			"Combien de temps avant la fin de mission faut-il recommencer à prospecter ?",
+		answer:
+			"Le repère courant est de 6 à 8 semaines avant la fin. Le bon délai est la somme de ton délai de signature, de ton délai de démarrage et d'une marge de sécurité : avec 4 semaines pour signer, 1 semaine pour démarrer et 2 semaines de marge, il faut s'y remettre 7 semaines avant la fin.",
+	},
+	{
+		question: "Combien de propositions faut-il avoir en cours ?",
+		answer:
+			"Autant que ton taux de signature l'exige : si tu signes 1 proposition sur 3, vise 3 propositions en cours. Tu as alors environ 70 % de chances d'en signer au moins une, et il en faut 4 pour dépasser 80 %.",
+	},
+	{
+		question: "Que faire si ma mission est reconductible ?",
+		answer:
+			"Coche « Mission reconductible, pas de date de fin » et indique la date du prochain point de renouvellement. Le calcul part de cette date, pour que tu sois prêt si la mission n'est pas renouvelée.",
+	},
+	{
+		question: "Mes chiffres sont-ils enregistrés ?",
+		answer:
+			"Non. Le calcul se fait dans ton navigateur et aucune valeur saisie n'est envoyée. Le lien partageable contient tes chiffres dans l'adresse de la page : à toi de choisir avec qui tu le partages.",
+	},
+];
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: entries.map(({ question, answer }) => ({
+		"@type": "Question",
+		name: question,
+		acceptedAnswer: { "@type": "Answer", text: answer },
+	})),
+};
+---
+
+<section aria-labelledby="faq-title">
+	<h2 id="faq-title">Questions fréquentes</h2>
+	{
+		entries.map(({ question, answer }) => (
+			<>
+				<h3>{question}</h3>
+				<p>{answer}</p>
+			</>
+		))
+	}
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>
