@@ -28,6 +28,9 @@
 		<p class="cost" data-cost hidden></p>
 
 		<div class="actions">
+			<button type="button" class="button-secondary" data-add-to-calendar hidden>
+				Ajouter à mon agenda
+			</button>
 			<button type="button" class="button-secondary" data-copy-link>Copier le lien</button>
 			<p class="action-status" role="status" data-copy-status></p>
 		</div>
@@ -64,6 +67,7 @@
 
 <script>
 	import { formatDateFr } from "../lib/dates";
+	import { type ActionablePlan, buildIcs } from "../lib/ics";
 	import { shareUrl } from "../lib/share";
 	import type { Input } from "../lib/types";
 	import { costLine, headline, probabilityLine, timeline } from "../lib/wording";
@@ -91,8 +95,21 @@
 		const weeklyPace = part("weekly-pace");
 		const copyLink = part<HTMLButtonElement>("copy-link");
 		const copyStatus = part("copy-status");
+		const addToCalendar = part<HTMLButtonElement>("add-to-calendar");
 		let currentInput: Input | undefined;
+		let actionablePlan: ActionablePlan | undefined;
 		let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
+
+		addToCalendar.addEventListener("click", () => {
+			if (!currentInput || !actionablePlan) return;
+			const ics = buildIcs(actionablePlan, currentInput, location.href);
+			const link = document.createElement("a");
+			link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+			link.download = "prospection.ics";
+			link.click();
+			// Safari can drop the download when the URL is revoked synchronously.
+			setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+		});
 
 		copyLink.addEventListener("click", async () => {
 			if (!currentInput) return;
@@ -126,6 +143,8 @@
 			cost.hidden = costText === undefined;
 
 			const beforeEnd = plan.state === "early" || plan.state === "now";
+			actionablePlan = beforeEnd ? plan : undefined;
+			addToCalendar.hidden = !beforeEnd;
 			timelineBlock.hidden = !beforeEnd;
 			urgency.hidden = beforeEnd;
 			if (beforeEnd) {
