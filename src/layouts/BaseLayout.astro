@@ -7,6 +7,14 @@ interface Props {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
+
+const goatcounterCode = import.meta.env.PUBLIC_GOATCOUNTER_CODE?.trim() ?? "";
+if (goatcounterCode !== "" && !/^[a-z0-9-]+$/.test(goatcounterCode)) {
+	throw new Error(
+		`PUBLIC_GOATCOUNTER_CODE must be a GoatCounter site code, got "${goatcounterCode}".`,
+	);
+}
+const countUsage = import.meta.env.PROD && goatcounterCode !== "";
 ---
 
 <html lang="fr">
@@ -33,6 +41,14 @@ const base = import.meta.env.BASE_URL;
 		<main>
 			<slot />
 		</main>
+		{
+			countUsage && (
+				<script>
+					import { trackPageView } from "../lib/analytics";
+					trackPageView();
+				</script>
+			)
+		}
 	</body>
 </html>
 

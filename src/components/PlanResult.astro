@@ -71,6 +71,7 @@ import CallToAction from "./CallToAction.astro";
 </section>
 
 <script>
+	import { trackEvent } from "../lib/analytics";
 	import { formatDateFr } from "../lib/dates";
 	import { type ActionablePlan, buildIcs } from "../lib/ics";
 	import { shareUrl } from "../lib/share";
@@ -114,6 +115,15 @@ import CallToAction from "./CallToAction.astro";
 			link.click();
 			// Safari can drop the download when the URL is revoked synchronously.
 			setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+			trackEvent("ics-telecharge");
+		});
+
+		root.querySelector("[data-cta]")?.addEventListener("click", () => {
+			trackEvent("cta-clic");
+		});
+
+		document.addEventListener("plan:computed", () => trackEvent("calcul-lance"), {
+			once: true,
 		});
 
 		copyLink.addEventListener("click", async () => {
@@ -122,6 +132,7 @@ import CallToAction from "./CallToAction.astro";
 			try {
 				await navigator.clipboard.writeText(shareUrl(currentInput, location.href));
 				copyStatus.textContent = "Lien copié";
+				trackEvent("lien-copie");
 			} catch {
 				copyStatus.textContent =
 					"Copie impossible : copie l'adresse de la page depuis la barre du navigateur.";
