@@ -55,6 +55,7 @@ Le projet est en conception. Le développement suit les tickets du dossier [`iss
 | 12 | Track anonymous usage with GoatCounter | 02, 07, 08, 09, 11 |
 | 13 | Publish the privacy notice and legal mentions | 10, 12 |
 | 14 | Audit accessibility and performance before launch | 01 à 13 |
+| 15 | Submit the sitemap to search engines | 02, 10 |
 
 ```mermaid
 flowchart LR
@@ -76,6 +77,8 @@ flowchart LR
   T10 --> T13[13 Confidentialité]
   T12 --> T13
   T13 --> T14[14 Audit]
+  T02 --> T15[15 Sitemap]
+  T10 --> T15
 ```
 
 Les tickets 02 et 03 peuvent avancer en parallèle, de même que la rédaction du contenu du ticket 10.
