@@ -51,6 +51,7 @@ import NumberField from "./NumberField.astro";
 	</details>
 
 	<button type="submit">Calculer mon plan</button>
+	<p class="privacy-note">Calcul fait dans ton navigateur, aucune donnée envoyée.</p>
 </form>
 
 <script>
@@ -295,6 +296,12 @@ import NumberField from "./NumberField.astro";
 
 	.advanced[open] {
 		padding-block-end: 1.25rem;
+	}
+
+	.privacy-note {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
 	}
 
 	button[type="submit"] {

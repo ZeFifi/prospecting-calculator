@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Confidentialité · Calculateur de prospection freelance"
+	description="Ce que deviennent tes chiffres : le calcul se fait dans ton navigateur, rien n'est envoyé ni stocké, et l'audience est mesurée sans cookie."
+>
+	<h1>Confidentialité</h1>
+
+	<h2>Tes chiffres restent dans ton navigateur</h2>
+	<p>
+		Le calcul se fait entièrement dans ton navigateur. Aucune valeur saisie (dates, délais,
+		taux, TJM) n'est envoyée à un serveur ni stockée, ni par ce site ni par un tiers. Le
+		site ne crée aucun cookie et n'écrit rien dans le stockage de ton navigateur.
+	</p>
+	<p>
+		Pour que tu puisses rafraîchir la page, la mettre en favori ou la partager, tes valeurs
+		sont recopiées dans l'adresse de la page. Ce lien reste chez toi : il n'est transmis à
+		personne tant que tu ne le partages pas. Le fichier d'agenda (.ics) est lui aussi créé
+		dans ton navigateur.
+	</p>
+
+	<h2>Mesure d'audience</h2>
+	<p>
+		Le site compte ses visites avec <a href="https://www.goatcounter.com/">GoatCounter</a>,
+		un outil de mesure d'audience sans cookie. Il reçoit uniquement :
+	</p>
+	<ul>
+		<li>l'adresse de la page, sans les paramètres qui contiennent tes valeurs ;</li>
+		<li>le titre de la page et la largeur de ton écran ;</li>
+		<li>le site d'où tu viens, sans ses paramètres ;</li>
+		<li>
+			quatre événements anonymes : calcul lancé, lien copié, fichier d'agenda téléchargé et
+			clic vers l'application payante.
+		</li>
+	</ul>
+	<p>
+		Comme pour toute requête web, GoatCounter voit aussi ton adresse IP et ton navigateur. Il
+		en déduit le pays, le navigateur et le système, sans enregistrer l'adresse IP ni
+		l'identifiant de ton navigateur, et ne conserve que des totaux par jour. Les détails sont
+		dans <a href="https://www.goatcounter.com/help/privacy">sa politique de confidentialité</a>.
+	</p>
+	<p>
+		Aucune de ces données ne permet de t'identifier, et aucune ne contient une valeur que tu
+		as saisie.
+	</p>
+
+	<h2>Hébergement</h2>
+	<p>
+		Le site est hébergé par GitHub Pages, qui traite les données techniques de connexion
+		(adresse IP notamment) pour servir les pages, selon <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa déclaration de confidentialité</a>.
+	</p>
+</BaseLayout>

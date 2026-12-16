@@ -41,6 +41,15 @@ const countUsage = import.meta.env.PROD && goatcounterCode !== "";
 		<main>
 			<slot />
 		</main>
+		<footer class="site-footer">
+			<nav aria-label="Informations du site">
+				<ul>
+					<li><a href={base}>Calculateur</a></li>
+					<li><a href={`${base}confidentialite/`}>Confidentialité</a></li>
+					<li><a href={`${base}mentions-legales/`}>Mentions légales</a></li>
+				</ul>
+			</nav>
+		</footer>
 		{
 			countUsage && (
 				<script>
@@ -106,6 +115,27 @@ const countUsage = import.meta.env.PROD && goatcounterCode !== "";
 	:focus-visible {
 		outline: 3px solid var(--accent);
 		outline-offset: 2px;
+	}
+
+	.site-footer {
+		max-inline-size: 42rem;
+		margin-inline: auto;
+		padding: 1.5rem 1rem 3rem;
+		border-block-start: 1px solid var(--border);
+	}
+
+	.site-footer ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.site-footer a {
+		display: inline-block;
+		padding-block: 0.75rem;
 	}
 
 	.visually-hidden {
