@@ -56,6 +56,7 @@ import NumberField from "./NumberField.astro";
 <script>
 	import { todayInParis } from "../lib/dates";
 	import { computePlan } from "../lib/plan";
+	import { decodeInput, shareUrl } from "../lib/share";
 	import type { RawInput, ValidationErrors } from "../lib/types";
 	import { NUMBER_FIELDS, validateInput } from "../lib/validate";
 
@@ -131,6 +132,11 @@ import NumberField from "./NumberField.astro";
 						detail: { input: result.input, plan },
 					}),
 				);
+				history.replaceState(
+					history.state,
+					"",
+					shareUrl(result.input, location.href),
+				);
 			} else {
 				showErrors(
 					revealErrors
@@ -176,7 +182,29 @@ import NumberField from "./NumberField.astro";
 			if (hasComputed) update({ revealErrors: true });
 		});
 
+		/** Pre-fills the form from a shared link and shows its plan when the values are valid. */
+		function restoreFromLink() {
+			const today = todayInParis();
+			const fromLink = decodeInput(location.search, today);
+			endUnknown.checked = fromLink.endUnknown === true;
+			for (const name of [...NUMBER_FIELDS, "missionEnd", "renewalDate"] as const) {
+				const value = fromLink[name];
+				if (value !== undefined) inputNamed(name).value = value;
+			}
+			syncEndUnknown();
+			if (validateInput(readRaw(), today).ok) form.requestSubmit();
+		}
+
 		syncEndUnknown();
+		if (location.search !== "") {
+			// Module scripts run in document order before DOMContentLoaded: wait for it
+			// so that the plan:computed listeners of later components exist.
+			if (document.readyState === "complete") {
+				restoreFromLink();
+			} else {
+				document.addEventListener("DOMContentLoaded", restoreFromLink, { once: true });
+			}
+		}
 	}
 </script>
 
