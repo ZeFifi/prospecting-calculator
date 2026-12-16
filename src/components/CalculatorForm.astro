@@ -1,0 +1,284 @@
+---
+import NumberField from "./NumberField.astro";
+---
+
+<form id="calculator" class="calculator" novalidate aria-labelledby="calculator-title">
+	<h2 id="calculator-title" class="visually-hidden">Tes chiffres</h2>
+
+	<div class="field" data-field="missionEnd">
+		<label for="missionEnd">Ta mission se termine le</label>
+		<input id="missionEnd" name="missionEnd" type="date" required />
+		<p class="error" id="missionEnd-error" hidden></p>
+	</div>
+
+	<div class="field field--check">
+		<input id="endUnknown" name="endUnknown" type="checkbox" />
+		<label for="endUnknown">Mission reconductible, pas de date de fin</label>
+	</div>
+
+	<div class="field" data-field="renewalDate" hidden>
+		<label for="renewalDate">Date du prochain point de renouvellement</label>
+		<input id="renewalDate" name="renewalDate" type="date" />
+		<p class="error" id="renewalDate-error" hidden></p>
+	</div>
+
+	<NumberField
+		name="signWeeks"
+		label="Entre un premier échange et une signature, il te faut d'habitude … semaines"
+	/>
+	<NumberField name="winOneIn" label="Tu signes environ 1 proposition sur …" />
+	<NumberField
+		name="proposalsOpen"
+		label="Propositions déjà envoyées, en attente de réponse"
+	/>
+
+	<details class="advanced">
+		<summary>Réglages avancés</summary>
+		<NumberField
+			name="startWeeks"
+			label="Entre la signature et le premier jour facturé : … semaines"
+		/>
+		<NumberField name="marginWeeks" label="Marge de sécurité" unit="semaines" />
+		<NumberField
+			name="convOneIn"
+			label="Il faut environ … échanges pour obtenir 1 proposition"
+		/>
+		<NumberField
+			name="convOpen"
+			label="Échanges en cours, sans proposition pour l'instant"
+		/>
+		<NumberField name="dailyRate" label="Ton TJM" unit="€ par jour" />
+	</details>
+
+	<button type="submit">Calculer mon plan</button>
+</form>
+
+<script>
+	import { todayInParis } from "../lib/dates";
+	import { computePlan } from "../lib/plan";
+	import type { RawInput, ValidationErrors } from "../lib/types";
+	import { NUMBER_FIELDS, validateInput } from "../lib/validate";
+
+	const form = document.querySelector<HTMLFormElement>("#calculator");
+	if (form) setUpCalculator(form);
+
+	function setUpCalculator(form: HTMLFormElement) {
+		const inputNamed = (name: string) => {
+			const element = form.elements.namedItem(name);
+			if (!(element instanceof HTMLInputElement)) {
+				throw new Error(`Missing input ${name}`);
+			}
+			return element;
+		};
+		const endUnknown = inputNamed("endUnknown");
+		const missionEnd = inputNamed("missionEnd");
+		const renewalDate = inputNamed("renewalDate");
+		const advanced = form.querySelector("details");
+		let hasComputed = false;
+		let shownErrors: ValidationErrors = {};
+
+		function readRaw(): RawInput {
+			const raw: RawInput = {
+				endUnknown: endUnknown.checked,
+				missionEnd: missionEnd.value,
+				renewalDate: renewalDate.value,
+			};
+			for (const name of NUMBER_FIELDS) raw[name] = inputNamed(name).value;
+			return raw;
+		}
+
+		function showErrors(errors: ValidationErrors) {
+			shownErrors = errors;
+			for (const message of form.querySelectorAll<HTMLElement>(".error")) {
+				const name = message.id.replace(/-error$/, "");
+				const input = inputNamed(name);
+				const error = errors[name as keyof ValidationErrors];
+				message.textContent = error ?? "";
+				message.hidden = error === undefined;
+				if (error === undefined) {
+					input.removeAttribute("aria-invalid");
+					input.removeAttribute("aria-describedby");
+				} else {
+					input.setAttribute("aria-invalid", "true");
+					input.setAttribute("aria-describedby", message.id);
+				}
+			}
+		}
+
+		function focusFirstError(errors: ValidationErrors) {
+			const first = Array.from(form.elements).find(
+				(element): element is HTMLInputElement =>
+					element instanceof HTMLInputElement && element.name in errors,
+			);
+			if (!first) return;
+			if (advanced?.contains(first)) advanced.open = true;
+			first.focus();
+		}
+
+		/**
+		 * Validates the form and, on a submit or once a plan exists, publishes the plan when valid.
+		 * Without `revealErrors` (while typing), fixed errors clear but no new error appears.
+		 */
+		function update({ revealErrors }: { revealErrors: boolean }) {
+			const today = todayInParis();
+			const result = validateInput(readRaw(), today);
+			if (result.ok) {
+				showErrors({});
+				if (!revealErrors && !hasComputed) return result;
+				const plan = computePlan(result.input, today);
+				document.dispatchEvent(
+					new CustomEvent("plan:computed", {
+						detail: { input: result.input, plan },
+					}),
+				);
+			} else {
+				showErrors(
+					revealErrors
+						? result.errors
+						: Object.fromEntries(
+								Object.entries(result.errors).filter(
+									([name]) => name in shownErrors,
+								),
+							),
+				);
+			}
+			return result;
+		}
+
+		function syncEndUnknown() {
+			const unknown = endUnknown.checked;
+			missionEnd.required = !unknown;
+			renewalDate.required = unknown;
+			for (const [input, hidden] of [
+				[missionEnd, unknown],
+				[renewalDate, !unknown],
+			] as const) {
+				const field = input.closest<HTMLElement>(".field");
+				if (field) field.hidden = hidden;
+			}
+		}
+
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const result = update({ revealErrors: true });
+			if (result.ok) hasComputed = true;
+			else focusFirstError(result.errors);
+		});
+
+		form.addEventListener("input", (event) => {
+			if (event.target === endUnknown) syncEndUnknown();
+			if (hasComputed || Object.keys(shownErrors).length > 0) {
+				update({ revealErrors: false });
+			}
+		});
+
+		form.addEventListener("change", () => {
+			if (hasComputed) update({ revealErrors: true });
+		});
+
+		syncEndUnknown();
+	}
+</script>
+
+<style>
+	.calculator {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.calculator :global(.field) {
+		display: grid;
+		gap: 0.375rem;
+		justify-items: start;
+	}
+
+	.calculator :global(.field[hidden]) {
+		display: none;
+	}
+
+	.calculator .field--check {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.field--check input {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+		margin: 0;
+		accent-color: var(--accent);
+	}
+
+	.calculator :global(label) {
+		font-weight: 600;
+	}
+
+	.calculator :global(.input-unit) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.calculator :global(input:is([type="text"], [type="date"])) {
+		font: inherit;
+		font-size: max(1rem, 1em);
+		min-block-size: 3rem;
+		padding-inline: 0.75rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 0.375rem;
+		background: var(--surface);
+		color: inherit;
+	}
+
+	.calculator :global(input[type="text"]) {
+		inline-size: 7ch;
+		text-align: end;
+	}
+
+	.calculator :global(input[aria-invalid="true"]) {
+		border: 2px solid var(--error);
+	}
+
+	.calculator :global(.error) {
+		margin: 0;
+		color: var(--error);
+		font-weight: 600;
+	}
+
+	.calculator :global(.error)::before {
+		content: "⚠ ";
+	}
+
+	.advanced {
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 0.5rem;
+	}
+
+	.advanced summary {
+		cursor: pointer;
+		font-weight: 600;
+		padding-block: 0.5rem;
+	}
+
+	.advanced :global(.field) {
+		margin-block-start: 1.25rem;
+	}
+
+	.advanced[open] {
+		padding-block-end: 1.25rem;
+	}
+
+	button[type="submit"] {
+		justify-self: start;
+		font: inherit;
+		font-weight: 700;
+		min-block-size: 3rem;
+		padding-inline: 1.5rem;
+		border: 0;
+		border-radius: 0.375rem;
+		background: var(--accent);
+		color: var(--on-accent);
+		cursor: pointer;
+	}
+</style>

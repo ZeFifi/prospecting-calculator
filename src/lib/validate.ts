@@ -33,6 +33,8 @@ export const NUMBER_RULES = {
 	dailyRate: { default: undefined, min: 0, max: 5000, unit: "€" },
 } as const satisfies Record<NumberField, NumberRule>;
 
+export const NUMBER_FIELDS = Object.keys(NUMBER_RULES) as NumberField[];
+
 /** Mission end dates older than this many days are rejected. */
 export const MAX_PAST_DAYS = 365;
 

@@ -1,0 +1,28 @@
+---
+import type { NumberField } from "../lib/types";
+import { NUMBER_RULES } from "../lib/validate";
+
+interface Props {
+	name: NumberField;
+	label: string;
+	unit?: string;
+}
+
+const { name, label, unit } = Astro.props;
+---
+
+<div class="field" data-field={name}>
+	<label for={name}>{label}</label>
+	<span class="input-unit">
+		<input
+			id={name}
+			name={name}
+			type="text"
+			inputmode="numeric"
+			autocomplete="off"
+			value={NUMBER_RULES[name].default?.toString() ?? ""}
+		/>
+		{unit && <span>{unit}</span>}
+	</span>
+	<p class="error" id={`${name}-error`} hidden></p>
+</div>
