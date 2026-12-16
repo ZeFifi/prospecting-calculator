@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zefifi.github.io/prospecting-calculator/sitemap-index.xml
