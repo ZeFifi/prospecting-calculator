@@ -5,6 +5,7 @@ import {
 	compareDates,
 	diffDays,
 	formatDateFr,
+	isoWeek,
 	maxDate,
 	mondayOfWeek,
 	parseIsoDate,
@@ -68,6 +69,21 @@ describe("mondayOfWeek", () => {
 
 	it("treats Sunday as the last day of the week", () => {
 		expect(mondayOfWeek("2027-01-03")).toBe("2026-12-28");
+	});
+});
+
+describe("isoWeek", () => {
+	it.each([
+		["2026-12-28", 53],
+		["2027-01-01", 53],
+		["2027-01-03", 53],
+		["2027-01-04", 1],
+		["2026-06-15", 25],
+		["2026-01-01", 1],
+		["2025-12-29", 1],
+		["2021-01-03", 53],
+	] as const)("numbers %s as week %i", (date, week) => {
+		expect(isoWeek(date)).toBe(week);
 	});
 });
 
