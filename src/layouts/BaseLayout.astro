@@ -8,13 +8,13 @@ const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
 
-const goatcounterCode = import.meta.env.PUBLIC_GOATCOUNTER_CODE?.trim() ?? "";
-if (goatcounterCode !== "" && !/^[a-z0-9-]+$/.test(goatcounterCode)) {
+const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY?.trim() ?? "";
+if (posthogKey !== "" && !/^phc_[A-Za-z0-9]+$/.test(posthogKey)) {
 	throw new Error(
-		`PUBLIC_GOATCOUNTER_CODE must be a GoatCounter site code, got "${goatcounterCode}".`,
+		"PUBLIC_POSTHOG_KEY must be a PostHog project API key starting with phc_.",
 	);
 }
-const countUsage = import.meta.env.PROD && goatcounterCode !== "";
+const countUsage = import.meta.env.PROD && posthogKey !== "";
 ---
 
 <html lang="fr">

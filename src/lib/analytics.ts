@@ -1,18 +1,19 @@
 /**
- * Anonymous usage counting with GoatCounter, without its count.js script:
- * count.js always sends `location.search`, which holds every input of a shared
- * plan. Hits go to the documented `/count` endpoint with only the path,
- * title, referrer without query string, and screen width. No cookie and no
- * storage is used.
+ * Anonymous usage counting with PostHog (EU cloud), without posthog-js:
+ * the SDK would set a cookie or localStorage entry, autocapture clicks and
+ * send `location.search`, which holds every input of a shared plan. Events go
+ * to the documented `/capture/` endpoint with only the page path, title,
+ * referrer without query string, and screen width. No cookie, no storage, no
+ * person profile: the distinct id lives in memory for one page load.
  */
 
 export type AnalyticsEvent =
 	"calcul-lance" | "lien-copie" | "ics-telecharge" | "cta-clic";
 
-const code = import.meta.env.PUBLIC_GOATCOUNTER_CODE?.trim() ?? "";
+const key = import.meta.env.PUBLIC_POSTHOG_KEY?.trim() ?? "";
 const endpoint =
-	import.meta.env.PROD && code !== ""
-		? `https://${code}.goatcounter.com/count`
+	import.meta.env.PROD && key !== ""
+		? "https://eu.i.posthog.com/capture/"
 		: undefined;
 
 /** Origin and path of a URL, without query string or fragment. */
@@ -25,19 +26,28 @@ export function withoutQuery(url: string): string {
 	}
 }
 
-export function countUrl(
-	countEndpoint: string,
-	params: Record<string, string>,
+export function captureBody(
+	apiKey: string,
+	event: string,
+	distinctId: string,
+	properties: Record<string, string>,
 ): string {
-	const query = new URLSearchParams({
-		...params,
-		// Cache buster, as in count.js.
-		rnd: Math.random().toString(36).slice(2, 7),
+	return JSON.stringify({
+		api_key: apiKey,
+		event,
+		distinct_id: distinctId,
+		properties: {
+			...properties,
+			$process_person_profile: false,
+			$geoip_disable: true,
+		},
 	});
-	return `${countEndpoint}?${query}`;
 }
 
-function send(params: Record<string, string>) {
+// One id per page load, never persisted.
+const distinctId = crypto.randomUUID();
+
+function send(event: string, properties: Record<string, string>) {
 	// Skip local previews of production builds.
 	if (
 		!endpoint ||
@@ -45,19 +55,25 @@ function send(params: Record<string, string>) {
 	) {
 		return;
 	}
-	const url = countUrl(endpoint, params);
-	if (!navigator.sendBeacon?.(url)) new Image().src = url;
+	// A string body is text/plain: a simple request, no CORS preflight.
+	const body = captureBody(key, event, distinctId, properties);
+	if (!navigator.sendBeacon?.(endpoint, body)) {
+		fetch(endpoint, { method: "POST", body, keepalive: true }).catch(() => {
+			// Counting is best-effort: a blocked request must not surface to the user.
+		});
+	}
 }
 
 export function trackPageView() {
-	send({
-		p: location.pathname,
-		t: document.title,
-		r: withoutQuery(document.referrer),
-		s: String(screen.width),
+	send("$pageview", {
+		$current_url: withoutQuery(location.href),
+		$pathname: location.pathname,
+		title: document.title,
+		$referrer: withoutQuery(document.referrer),
+		$screen_width: String(screen.width),
 	});
 }
 
 export function trackEvent(name: AnalyticsEvent) {
-	send({ p: name, e: "true" });
+	send(name, {});
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUrl, withoutQuery } from "./analytics";
+import { captureBody, withoutQuery } from "./analytics";
 
 describe("withoutQuery", () => {
 	it("drops the query string and the fragment", () => {
@@ -16,18 +16,20 @@ describe("withoutQuery", () => {
 	});
 });
 
-describe("countUrl", () => {
-	it("sends only the given parameters and a cache buster", () => {
-		const url = new URL(
-			countUrl("https://code.goatcounter.com/count", {
-				p: "calcul-lance",
-				e: "true",
-			}),
+describe("captureBody", () => {
+	it("sends only the given properties, with no person profile and no geoip", () => {
+		const body = JSON.parse(
+			captureBody("phc_key", "calcul-lance", "id-1", { title: "Calcul" }),
 		);
-		expect(url.origin + url.pathname).toBe(
-			"https://code.goatcounter.com/count",
-		);
-		expect([...url.searchParams.keys()]).toEqual(["p", "e", "rnd"]);
-		expect(url.searchParams.get("p")).toBe("calcul-lance");
+		expect(body).toEqual({
+			api_key: "phc_key",
+			event: "calcul-lance",
+			distinct_id: "id-1",
+			properties: {
+				title: "Calcul",
+				$process_person_profile: false,
+				$geoip_disable: true,
+			},
+		});
 	});
 });

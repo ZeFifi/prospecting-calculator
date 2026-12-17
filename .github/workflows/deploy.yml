@@ -30,7 +30,7 @@ jobs:
         env:
           PUBLIC_CTA_URL: ${{ vars.PUBLIC_CTA_URL }}
           PUBLIC_CTA_LABEL: ${{ vars.PUBLIC_CTA_LABEL }}
-          PUBLIC_GOATCOUNTER_CODE: ${{ vars.PUBLIC_GOATCOUNTER_CODE }}
+          PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
