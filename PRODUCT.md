@@ -28,7 +28,7 @@ Used alone, during a working week, on desktop or mobile. Lives next to the visit
 - All computation runs in the browser; no entered value is sent or stored. Audience is measured with PostHog (EU), through its capture endpoint and no SDK: cookieless, no person profile, with four anonymous events.
 - Optional call to action toward a paid app, configured at build time (`PUBLIC_CTA_URL`, `PUBLIC_CTA_LABEL`); off by default.
 - Launch thresholds (ticket 14): no axe violation in the four plan states, keyboard-only and VoiceOver flow, Lighthouse mobile ≥ 95 in all four categories, no horizontal scroll at 320 px, usable at 200 % zoom, shipped JavaScript under 20 KB gzipped.
-- UI in plain Astro, CSS and small scripts, rendered at build time; no client-side React and no component library.
+- UI in Astro components styled with Tailwind CSS v4 (`src/styles/global.css`) and small scripts, rendered at build time. `lucide-react` icons are rendered to static SVG at build time: no React hydration (no `client:` directive), no React runtime shipped, no component library.
 - One scheme, blue and white: no dark mode, no theme switch, nothing stored in the browser.
 - The calculator is a wrap-up: one question per full-screen slide, then the plan told as slides.
 
