@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { computePlan } from "./plan";
 import type { Input } from "./types";
 import {
-	costLine,
+	agree,
+	costParts,
 	countOf,
 	headline,
 	probabilityLine,
@@ -21,6 +22,15 @@ const input: Input = {
 	convOpen: 1,
 	dailyRate: 500,
 };
+
+describe("agree", () => {
+	it("keeps the noun singular for 0 and 1", () => {
+		expect(agree(0, "proposition")).toBe("proposition");
+		expect(agree(1, "proposition")).toBe("proposition");
+		expect(agree(2, "proposition")).toBe("propositions");
+		expect(agree(1, "Échange")).toBe("Échange");
+	});
+});
 
 describe("countOf", () => {
 	it("uses the singular for 0 and 1 and the plural from 2", () => {
@@ -84,24 +94,36 @@ describe("probabilityLine", () => {
 	});
 });
 
-describe("costLine", () => {
+describe("costParts", () => {
+	const note = "Manque à gagner estimé, en jours ouvrés, hors congés.";
+
 	it("shows the cost of waiting before the window closes", () => {
-		expect(costLine(computePlan(input, "2026-12-16"))).toBe(
-			"Si tu attends la fin de mission pour t'y mettre : 15\u202f000\u00a0€. Manque à gagner estimé, en jours ouvrés, hors congés.",
+		const cost = costParts(computePlan(input, "2026-12-16"));
+		expect(cost).toMatchObject({
+			label: "Si tu attends la fin de mission pour t'y mettre",
+			amount: "15\u202f000\u00a0€",
+			note,
+		});
+		expect(cost?.method.join(" ")).toContain(
+			"semaines de signature + semaines de démarrage",
 		);
 	});
 
 	it("shows the cost of the gap when late", () => {
-		expect(costLine(computePlan(input, "2027-03-01"))).toBe(
-			"Coût du creux probable : 4\u202f500\u00a0€. Manque à gagner estimé, en jours ouvrés, hors congés.",
-		);
+		const cost = costParts(computePlan(input, "2027-03-01"));
+		expect(cost).toMatchObject({
+			label: "Coût du creux probable",
+			amount: "4\u202f500\u00a0€",
+			note,
+		});
+		expect(cost?.method.join(" ")).toContain("jours ouvrés du creux");
 	});
 
 	it("is absent without a daily rate or once the gap is there", () => {
 		expect(
-			costLine(computePlan({ ...input, dailyRate: undefined }, "2026-12-16")),
+			costParts(computePlan({ ...input, dailyRate: undefined }, "2026-12-16")),
 		).toBeUndefined();
-		expect(costLine(computePlan(input, "2027-04-05"))).toBeUndefined();
+		expect(costParts(computePlan(input, "2027-04-05"))).toBeUndefined();
 	});
 });
 
@@ -128,6 +150,29 @@ describe("timeline", () => {
 				date: "2027-02-17",
 				label: "Dernier jour pour ouvrir de nouveaux échanges",
 			},
+		]);
+	});
+
+	it("lists what is left once the window to open conversations has closed", () => {
+		const plan = computePlan(input, "2027-03-01");
+		if (plan.state !== "late")
+			throw new Error(`unexpected state ${plan.state}`);
+		expect(timeline(plan, input)).toEqual([
+			{ date: "2027-03-01", label: "Aujourd'hui : recommencer à prospecter" },
+			{ date: "2027-03-17", label: "Signature au plus tard" },
+			{ date: "2027-03-31", label: "Fin de mission" },
+			{ date: "2027-04-12", label: "Première mission probable" },
+		]);
+	});
+
+	it("drops the signature deadline once it has passed", () => {
+		const plan = computePlan(input, "2027-03-20");
+		if (plan.state !== "late")
+			throw new Error(`unexpected state ${plan.state}`);
+		expect(timeline(plan, input).map(({ label }) => label)).toEqual([
+			"Aujourd'hui : recommencer à prospecter",
+			"Fin de mission",
+			"Première mission probable",
 		]);
 	});
 

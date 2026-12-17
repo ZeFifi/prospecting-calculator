@@ -1,0 +1,54 @@
+---
+import { X } from "lucide-react";
+
+interface Props {
+	/** Id the opening buttons point to with `data-modal-open`. */
+	id: string;
+	title: string;
+	/** Wider card, for long text. */
+	wide?: boolean;
+}
+
+const { id, title, wide = false } = Astro.props;
+---
+
+<dialog id={id} class:list={["info-dialog", wide && "info-dialog-wide"]} aria-labelledby={`${id}-title`}>
+	<div class="info-head">
+		<h3 id={`${id}-title`} class="info-title">{title}</h3>
+		<button type="button" class="info-close" aria-label="Fermer" data-modal-close>
+			<X aria-hidden="true" className="size-5" />
+		</button>
+	</div>
+	<div class="info-body">
+		<slot />
+	</div>
+</dialog>
+
+<script>
+	// One listener for every modal: a `[data-modal-open="id"]` button opens the dialog with that id.
+	document.addEventListener("click", ({ target, clientX, clientY }) => {
+		if (!(target instanceof Element)) return;
+
+		const opener = target.closest<HTMLElement>("[data-modal-open]");
+		if (opener) {
+			const dialog = document.getElementById(opener.dataset.modalOpen ?? "");
+			if (dialog instanceof HTMLDialogElement) dialog.showModal();
+			return;
+		}
+
+		if (target.closest("[data-modal-close]")) {
+			target.closest("dialog")?.close();
+		} else if (target instanceof HTMLDialogElement) {
+			// The padding belongs to the dialog: only a click outside its box is a click on the backdrop.
+			const box = target.getBoundingClientRect();
+			if (
+				clientX < box.left ||
+				clientX > box.right ||
+				clientY < box.top ||
+				clientY > box.bottom
+			) {
+				target.close();
+			}
+		}
+	});
+</script>

@@ -1,57 +1,208 @@
 ---
+import { ArrowRight, ChevronLeft } from "lucide-react";
+import type { NumberField as NumberFieldName } from "../lib/types";
+import Intro from "./Intro.astro";
 import NumberField from "./NumberField.astro";
+import Question from "./Question.astro";
+
+/** The end date is asked in one place: the renewal question takes over from the mission end one. */
+const endQuestions = [
+	{ name: "missionEnd", text: "Quand se termine ta mission ?" },
+	{
+		name: "renewalDate",
+		text: "Quand est ton prochain point de renouvellement ?",
+	},
+] as const;
+/** Stagger index of an answer: one step after the last word of its question. */
+const answerIndex = (text: string) =>
+	text.replace(/ ([?:;!»])/g, "$1").split(" ").length + 1;
+
+/** The questions after the mission end date, in the order they are asked. */
+const numberSteps: readonly {
+	name: NumberFieldName;
+	question: string;
+	/** Plural form, then the singular used for 0 and 1. */
+	unit?: string;
+	unitOne?: string;
+	hint?: string;
+}[] = [
+	{
+		name: "signWeeks",
+		question:
+			"Entre un premier échange et une signature, combien de semaines te faut-il d'habitude ?",
+		unit: "semaines",
+		unitOne: "semaine",
+	},
+	{
+		name: "winOneIn",
+		question: "Tu signes environ 1 proposition sur combien ?",
+		unit: "propositions",
+		unitOne: "proposition",
+		hint: "Par exemple : 3 si tu signes 1 proposition sur 3.",
+	},
+	{
+		name: "proposalsOpen",
+		question:
+			"Combien de propositions as-tu déjà envoyées, en attente de réponse ?",
+		unit: "propositions",
+		unitOne: "proposition",
+	},
+	{
+		name: "startWeeks",
+		question:
+			"Combien de semaines entre la signature et ton premier jour facturé ?",
+		unit: "semaines",
+		unitOne: "semaine",
+	},
+	{
+		name: "marginWeeks",
+		question: "Quelle marge de sécurité te donnes-tu ?",
+		unit: "semaines",
+		unitOne: "semaine",
+	},
+	{
+		name: "convOneIn",
+		question:
+			"Combien d'échanges te faut-il environ pour obtenir 1 proposition ?",
+		unit: "échanges",
+		unitOne: "échange",
+		hint: "Par exemple : 2 si une proposition sort de 2 échanges.",
+	},
+	{
+		name: "convOpen",
+		question:
+			"Combien d'échanges as-tu en cours, sans proposition pour l'instant ?",
+		unit: "échanges",
+		unitOne: "échange",
+	},
+	{
+		name: "dailyRate",
+		question: "Quel est ton TJM ?",
+		unit: "€ par jour",
+		hint: "Facultatif. Il sert à chiffrer ce que coûte l'attente.",
+	},
+];
+const questionCount = numberSteps.length + 1;
 ---
 
-<form id="calculator" class="calculator" novalidate aria-labelledby="calculator-title">
-	<h2 id="calculator-title" class="visually-hidden">Tes chiffres</h2>
+<form
+	id="calculator"
+	class="deck"
+	data-stage
+	data-phase="intro"
+	novalidate
+	aria-labelledby="calculator-title"
+>
+	<ol role="list" class="progress wrap" data-progress>
+		{
+			Array.from({ length: questionCount }, (_, index) => (
+				<li>
+					<button
+						type="button"
+						class="seg"
+						data-seg
+						data-state={index === 0 ? "current" : "todo"}
+						aria-label={`Question ${index + 1} sur ${questionCount}`}
+						aria-current={index === 0 ? "step" : undefined}
+						disabled={index !== 0}
+					>
+						<span class="seg-track"><span class="seg-fill"></span></span>
+					</button>
+				</li>
+			))
+		}
+	</ol>
 
-	<div class="field" data-field="missionEnd">
-		<label for="missionEnd">Ta mission se termine le</label>
-		<input id="missionEnd" name="missionEnd" type="date" required />
-		<p class="error" id="missionEnd-error" hidden></p>
+	<h1 id="calculator-title" class="page-title wrap">
+		Quand recommencer à prospecter avant la fin de ta mission ?
+	</h1>
+
+	<div class="slides" data-slides>
+		<Intro />
+
+		<section
+			class="slide"
+			data-slide="ask"
+			data-state="next"
+			role="group"
+			aria-label={`Question 1 sur ${questionCount}`}
+			inert
+		>
+			<div class="slide-inner">
+				<p class="kicker rise" style="--i:0" aria-hidden="true">1 / {questionCount}</p>
+
+				<div class="field-stack">
+					{
+						endQuestions.map(({ name, text }, position) => (
+							<div
+								class="field"
+								data-field={name}
+								data-active={position === 0 ? "" : undefined}
+								inert={position !== 0}
+							>
+								<Question for={name} text={text} />
+								<input
+									id={name}
+									name={name}
+									class="date rise"
+									style={`--i:${answerIndex(text)}`}
+									type="date"
+									required={position === 0}
+									disabled={position !== 0}
+								/>
+								<p class="error" id={`${name}-error`} hidden></p>
+							</div>
+						))
+					}
+				</div>
+
+				<label class="toggle rise" style="--i:8" for="endUnknown">
+					<input id="endUnknown" name="endUnknown" type="checkbox" class="tick" />
+					<span>Mission reconductible, pas de date de fin</span>
+				</label>
+			</div>
+		</section>
+
+		{
+			numberSteps.map(({ name, question, unit, unitOne, hint }, index) => (
+				<section
+					class="slide"
+					data-slide="ask"
+					data-state="next"
+					role="group"
+					aria-label={`Question ${index + 2} sur ${questionCount}`}
+					inert
+				>
+					<div class="slide-inner">
+						<NumberField
+							name={name}
+							question={question}
+							unit={unit}
+							unitOne={unitOne}
+							hint={hint}
+							position={`${index + 2} / ${questionCount}`}
+						/>
+					</div>
+				</section>
+			))
+		}
+
+		<slot />
 	</div>
 
-	<div class="field field--check">
-		<input id="endUnknown" name="endUnknown" type="checkbox" />
-		<label for="endUnknown">Mission reconductible, pas de date de fin</label>
+	<div class="nav wrap">
+		<p class="nav-note">Calcul fait dans ton navigateur, aucune donnée envoyée.</p>
+		<div class="nav-actions">
+			<button type="button" class="btn btn-ghost btn-back" data-back hidden>
+				<ChevronLeft aria-hidden="true" className="to-left size-5" />
+				Retour
+			</button>
+			<button type="submit" class="btn btn-solid btn-next" data-next>
+				<span data-next-label>Commencer</span>
+				<ArrowRight aria-hidden="true" className="to-right size-5" />
+			</button>
+		</div>
 	</div>
-
-	<div class="field" data-field="renewalDate" hidden>
-		<label for="renewalDate">Date du prochain point de renouvellement</label>
-		<input id="renewalDate" name="renewalDate" type="date" />
-		<p class="error" id="renewalDate-error" hidden></p>
-	</div>
-
-	<NumberField
-		name="signWeeks"
-		label="Entre un premier échange et une signature, il te faut d'habitude … semaines"
-	/>
-	<NumberField name="winOneIn" label="Tu signes environ 1 proposition sur …" />
-	<NumberField
-		name="proposalsOpen"
-		label="Propositions déjà envoyées, en attente de réponse"
-	/>
-
-	<details class="advanced">
-		<summary>Réglages avancés</summary>
-		<NumberField
-			name="startWeeks"
-			label="Entre la signature et le premier jour facturé : … semaines"
-		/>
-		<NumberField name="marginWeeks" label="Marge de sécurité" unit="semaines" />
-		<NumberField
-			name="convOneIn"
-			label="Il faut environ … échanges pour obtenir 1 proposition"
-		/>
-		<NumberField
-			name="convOpen"
-			label="Échanges en cours, sans proposition pour l'instant"
-		/>
-		<NumberField name="dailyRate" label="Ton TJM" unit="€ par jour" />
-	</details>
-
-	<button type="submit">Calculer mon plan</button>
-	<p class="privacy-note">Calcul fait dans ton navigateur, aucune donnée envoyée.</p>
 </form>
 
 <script>
@@ -61,10 +212,24 @@ import NumberField from "./NumberField.astro";
 	import type { RawInput, ValidationErrors } from "../lib/types";
 	import { NUMBER_FIELDS, validateInput } from "../lib/validate";
 
+	/** The flow has three decks: the intro, the questions, then the slides of the plan. */
+	type Phase = "intro" | "ask" | "wrap";
+	const PHASE_ORDER: Record<Phase, number> = { intro: 0, ask: 1, wrap: 2 };
+
+	const COUNT_MS = 1100;
+	/** Wait for the slide to settle before the figures start counting. */
+	const COUNT_DELAY_MS = 350;
+	const INTEGER = /^\d+$/;
+
 	const form = document.querySelector<HTMLFormElement>("#calculator");
 	if (form) setUpCalculator(form);
 
 	function setUpCalculator(form: HTMLFormElement) {
+		const part = <T extends HTMLElement = HTMLElement>(selector: string) => {
+			const element = form.querySelector<T>(selector);
+			if (!element) throw new Error(`Missing ${selector}`);
+			return element;
+		};
 		const inputNamed = (name: string) => {
 			const element = form.elements.namedItem(name);
 			if (!(element instanceof HTMLInputElement)) {
@@ -75,9 +240,34 @@ import NumberField from "./NumberField.astro";
 		const endUnknown = inputNamed("endUnknown");
 		const missionEnd = inputNamed("missionEnd");
 		const renewalDate = inputNamed("renewalDate");
-		const advanced = form.querySelector("details");
-		let hasComputed = false;
+		const introSlides = Array.from(
+			form.querySelectorAll<HTMLElement>('[data-slide="intro"]'),
+		);
+		const askSlides = Array.from(
+			form.querySelectorAll<HTMLElement>('[data-slide="ask"]'),
+		);
+		const wrapSlides = Array.from(
+			form.querySelectorAll<HTMLElement>('[data-slide="wrap"]'),
+		);
+		const questionCount = askSlides.length;
+		const progress = part<HTMLOListElement>("[data-progress]");
+		const back = part<HTMLButtonElement>("[data-back]");
+		const next = part<HTMLButtonElement>("[data-next]");
+		const nextLabel = part("[data-next-label]");
+		const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+		const answered = new Set<number>();
+		let phase: Phase = "intro";
+		let index = 0;
 		let shownErrors: ValidationErrors = {};
+		let progressKey = `ask-${questionCount}`;
+		let stopCounting: (() => void) | undefined;
+
+		/** The slides of the current phase, in order; the plan skips the ones with nothing to say. */
+		const deck = () => {
+			if (phase === "intro") return introSlides;
+			if (phase === "ask") return askSlides;
+			return wrapSlides.filter((slide) => !slide.hasAttribute("data-skip"));
+		};
 
 		function readRaw(): RawInput {
 			const raw: RawInput = {
@@ -89,98 +279,353 @@ import NumberField from "./NumberField.astro";
 			return raw;
 		}
 
-		function showErrors(errors: ValidationErrors) {
+		const namesIn = (slide: HTMLElement) =>
+			Array.from(
+				slide.querySelectorAll<HTMLInputElement>("input[name]"),
+				(input) => input.name,
+			);
+
+		function showErrors(errors: ValidationErrors, { shake = false } = {}) {
 			shownErrors = errors;
+			let revealed = false;
 			for (const message of form.querySelectorAll<HTMLElement>(".error")) {
 				const name = message.id.replace(/-error$/, "");
 				const input = inputNamed(name);
 				const error = errors[name as keyof ValidationErrors];
 				message.textContent = error ?? "";
 				message.hidden = error === undefined;
-				if (error === undefined) {
-					input.removeAttribute("aria-invalid");
-					input.removeAttribute("aria-describedby");
-				} else {
-					input.setAttribute("aria-invalid", "true");
-					input.setAttribute("aria-describedby", message.id);
+				const hint = form.querySelector(`#${name}-hint`);
+				const described = [error === undefined ? "" : message.id, hint ? hint.id : ""]
+					.filter(Boolean)
+					.join(" ");
+				if (described === "") input.removeAttribute("aria-describedby");
+				else input.setAttribute("aria-describedby", described);
+				if (error === undefined) input.removeAttribute("aria-invalid");
+				else input.setAttribute("aria-invalid", "true");
+				if (shake && error !== undefined) {
+					// On a short screen the message can sit below the fold of a scrolling slide.
+					if (!revealed) message.scrollIntoView({ block: "nearest" });
+					revealed = true;
+					if (!reducedMotion.matches) {
+						const field = input.closest<HTMLElement>(".field");
+						field?.classList.remove("shake");
+						// Reading a layout property restarts the animation.
+						void field?.offsetWidth;
+						field?.classList.add("shake");
+					}
 				}
 			}
 		}
 
-		function focusFirstError(errors: ValidationErrors) {
-			const first = Array.from(form.elements).find(
-				(element): element is HTMLInputElement =>
-					element instanceof HTMLInputElement && element.name in errors,
+		/** Validation errors of the whole form, limited to the fields of the given slide. */
+		function errorsOf(slide: HTMLElement): ValidationErrors {
+			const result = validateInput(readRaw(), todayInParis());
+			if (result.ok) return {};
+			const names = new Set(namesIn(slide));
+			return Object.fromEntries(
+				Object.entries(result.errors).filter(([name]) => names.has(name)),
 			);
-			if (!first) return;
-			if (advanced?.contains(first)) advanced.open = true;
-			first.focus();
 		}
 
-		/**
-		 * Validates the form and, on a submit or once a plan exists, publishes the plan when valid.
-		 * Without `revealErrors` (while typing), fixed errors clear but no new error appears.
-		 */
-		function update({ revealErrors }: { revealErrors: boolean }) {
-			const today = todayInParis();
-			const result = validateInput(readRaw(), today);
-			if (result.ok) {
-				showErrors({});
-				if (!revealErrors && !hasComputed) return result;
-				const plan = computePlan(result.input, today);
-				document.dispatchEvent(
-					new CustomEvent("plan:computed", {
-						detail: { input: result.input, plan },
+		function focusSlide(slide: HTMLElement, errors?: ValidationErrors) {
+			const inputs = Array.from(
+				slide.querySelectorAll<HTMLInputElement>(
+					".field:not([hidden]) input:not([type=checkbox]):not(:disabled)",
+				),
+			);
+			const target =
+				inputs.find((input) => errors !== undefined && input.name in errors) ??
+				inputs[0] ??
+				Array.from(slide.querySelectorAll<HTMLElement>("[data-focus]")).find(
+					(heading) => !heading.closest("[hidden]"),
+				);
+			// preventScroll: the slide is still sliding in, scrolling it would jump the entrance.
+			target?.focus({ preventScroll: true });
+		}
+
+		/** Figures count up from 0 when their slide comes in. */
+		function countUp(slide: HTMLElement) {
+			stopCounting?.();
+			stopCounting = undefined;
+			const figures = Array.from(
+				slide.querySelectorAll<HTMLElement>("[data-count]"),
+			);
+			if (figures.length === 0 || reducedMotion.matches) return;
+			const settle = () => {
+				for (const figure of figures) figure.textContent = figure.dataset.count ?? "";
+			};
+			const start = performance.now() + COUNT_DELAY_MS;
+			let frame = 0;
+			const tick = (now: number) => {
+				const t = Math.min(1, Math.max(0, (now - start) / COUNT_MS));
+				const eased = 1 - (1 - t) ** 4;
+				for (const figure of figures) {
+					figure.textContent = String(Math.round(Number(figure.dataset.count) * eased));
+				}
+				if (t < 1) frame = requestAnimationFrame(tick);
+			};
+			for (const figure of figures) figure.textContent = "0";
+			frame = requestAnimationFrame(tick);
+			stopCounting = () => {
+				cancelAnimationFrame(frame);
+				settle();
+			};
+		}
+
+		function renderProgress(count: number) {
+			const key = `${phase}-${count}`;
+			if (key !== progressKey) {
+				progressKey = key;
+				progress.replaceChildren(
+					...Array.from({ length: count }, () => {
+						const item = document.createElement("li");
+						item.innerHTML =
+							'<button type="button" class="seg" data-seg><span class="seg-track"><span class="seg-fill"></span></span></button>';
+						return item;
 					}),
 				);
-				history.replaceState(
-					history.state,
-					"",
-					shareUrl(result.input, location.href),
-				);
-			} else {
-				showErrors(
-					revealErrors
-						? result.errors
-						: Object.fromEntries(
-								Object.entries(result.errors).filter(
-									([name]) => name in shownErrors,
-								),
-							),
-				);
 			}
-			return result;
+			const label = phase === "ask" ? "Question" : "Page";
+			progress
+				.querySelectorAll<HTMLButtonElement>("[data-seg]")
+				.forEach((segment, position) => {
+					const isCurrent = position === index;
+					const reached = phase === "wrap" || answered.has(position);
+					segment.dataset.state = isCurrent ? "current" : reached ? "done" : "todo";
+					segment.disabled = !isCurrent && !reached;
+					segment.setAttribute("aria-label", `${label} ${position + 1} sur ${count}`);
+					if (isCurrent) segment.setAttribute("aria-current", "step");
+					else segment.removeAttribute("aria-current");
+				});
 		}
 
-		function syncEndUnknown() {
+		function render() {
+			const live = deck();
+			const active = live[index];
+			for (const slide of [...introSlides, ...askSlides, ...wrapSlides]) {
+				const position = live.indexOf(slide);
+				let state: string;
+				if (slide === active) state = "active";
+				else if (position !== -1) state = position < index ? "prev" : "next";
+				else if (slide.dataset.slide === "intro") state = "prev";
+				else if (slide.dataset.slide === "ask") state = phase === "intro" ? "next" : "prev";
+				else state = phase === "wrap" ? "off" : "next";
+				slide.dataset.state = state;
+				slide.inert = state !== "active";
+			}
+			form.dataset.phase = phase;
+			if (phase !== "intro") renderProgress(live.length);
+			back.hidden = phase === "intro";
+			next.hidden = phase === "wrap" && index === live.length - 1;
+			if (phase === "intro") nextLabel.textContent = "Commencer";
+			else if (phase === "ask" && index === questionCount - 1) {
+				nextLabel.textContent = "Calculer mon plan";
+			} else nextLabel.textContent = "Suivant";
+			return active;
+		}
+
+		function move(
+			target: { phase: Phase; index: number },
+			{ focus, errors }: { focus: boolean; errors?: ValidationErrors },
+		) {
+			const forward =
+				target.phase === phase
+					? target.index >= index
+					: PHASE_ORDER[target.phase] > PHASE_ORDER[phase];
+			form.style.setProperty("--dir", forward ? "1" : "-1");
+			phase = target.phase;
+			index = target.index;
+			const active = render();
+			active.scrollTop = 0;
+			countUp(active);
+			if (focus) focusSlide(active, errors);
+		}
+
+		/** Moves to another slide, after checking the answer of the current question when going forward. */
+		function goTo(target: number) {
+			if (target === index) return;
+			if (phase === "ask" && target > index) {
+				const errors = errorsOf(askSlides[index]);
+				if (Object.keys(errors).length > 0) {
+					showErrors(errors, { shake: true });
+					focusSlide(askSlides[index], errors);
+					return;
+				}
+				answered.add(index);
+			}
+			showErrors({});
+			move({ phase, index: target }, { focus: true });
+		}
+
+		/** Computes the plan from every answer, or goes back to the first question with an error. */
+		function finish({ focus }: { focus: boolean }) {
+			const today = todayInParis();
+			const result = validateInput(readRaw(), today);
+			if (!result.ok) {
+				const position = askSlides.findIndex((slide) =>
+					namesIn(slide).some((name) => name in result.errors),
+				);
+				const errors = errorsOf(askSlides[position]);
+				move({ phase: "ask", index: position }, { focus: false });
+				showErrors(errors, { shake: true });
+				if (focus) focusSlide(askSlides[position], errors);
+				return;
+			}
+			showErrors({});
+			for (let position = 0; position < questionCount; position += 1) {
+				answered.add(position);
+			}
+			const plan = computePlan(result.input, today);
+			document.dispatchEvent(
+				new CustomEvent("plan:computed", { detail: { input: result.input, plan } }),
+			);
+			history.replaceState(history.state, "", shareUrl(result.input, location.href));
+			move({ phase: "wrap", index: 0 }, { focus });
+		}
+
+		/** Only one of the two end questions is live: the other keeps its own answer, hidden. */
+		function syncEndUnknown({ replay = false } = {}) {
 			const unknown = endUnknown.checked;
-			missionEnd.required = !unknown;
-			renewalDate.required = unknown;
-			for (const [input, hidden] of [
-				[missionEnd, unknown],
-				[renewalDate, !unknown],
+			for (const [input, active] of [
+				[missionEnd, !unknown],
+				[renewalDate, unknown],
 			] as const) {
+				input.required = active;
+				input.disabled = !active;
 				const field = input.closest<HTMLElement>(".field");
-				if (field) field.hidden = hidden;
+				if (!field) continue;
+				field.inert = !active;
+				field.toggleAttribute("data-active", active);
+				if (active && replay && !reducedMotion.matches) {
+					// The new question comes in the way the first one did.
+					for (const animation of field.getAnimations({ subtree: true })) {
+						animation.cancel();
+						animation.play();
+					}
+				}
+			}
+		}
+
+		/** "1 semaine", "2 semaines": the unit agrees with the typed number, 0 and 1 included. */
+		function syncUnit(input: HTMLInputElement) {
+			const unit = input.closest(".field")?.querySelector<HTMLElement>(".unit[data-one]");
+			if (!unit) return;
+			const typed = input.value.trim();
+			const singular = INTEGER.test(typed) && Number(typed) < 2;
+			unit.textContent = (singular ? unit.dataset.one : unit.dataset.many) ?? "";
+		}
+
+		const numberInputs = Array.from(form.querySelectorAll<HTMLInputElement>("input.num"));
+
+		/** Moves a number answer by its step, inside the bounds the validation enforces. */
+		function stepNumber(input: HTMLInputElement, direction: 1 | -1) {
+			const min = Number(input.dataset.min);
+			const max = Number(input.dataset.max);
+			const by = Number(input.dataset.step);
+			const typed = input.value.trim();
+			const current = INTEGER.test(typed) ? Number(typed) : min;
+			const value = Math.min(max, Math.max(min, current + direction * by));
+			input.value = String(value);
+			input.dispatchEvent(new Event("input", { bubbles: true }));
+			if (!reducedMotion.matches) {
+				input.animate(
+					[{ transform: "scale(1.07)" }, { transform: "scale(1)" }],
+					{ duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+				);
 			}
 		}
 
 		form.addEventListener("submit", (event) => {
 			event.preventDefault();
-			const result = update({ revealErrors: true });
-			if (result.ok) hasComputed = true;
-			else focusFirstError(result.errors);
-		});
-
-		form.addEventListener("input", (event) => {
-			if (event.target === endUnknown) syncEndUnknown();
-			if (hasComputed || Object.keys(shownErrors).length > 0) {
-				update({ revealErrors: false });
+			const last = deck().length - 1;
+			if (phase === "intro") {
+				move({ phase: "ask", index: 0 }, { focus: true });
+			} else if (phase === "ask" && index === last) {
+				const errors = errorsOf(askSlides[index]);
+				if (Object.keys(errors).length > 0) {
+					showErrors(errors, { shake: true });
+					focusSlide(askSlides[index], errors);
+					return;
+				}
+				answered.add(index);
+				finish({ focus: true });
+			} else if (index < last) {
+				goTo(index + 1);
 			}
 		});
 
-		form.addEventListener("change", () => {
-			if (hasComputed) update({ revealErrors: true });
+		back.addEventListener("click", () => {
+			if (phase === "wrap" && index === 0) {
+				showErrors({});
+				move({ phase: "ask", index: questionCount - 1 }, { focus: true });
+			} else if (phase === "ask" && index === 0) {
+				showErrors({});
+				move({ phase: "intro", index: 0 }, { focus: true });
+			} else {
+				goTo(index - 1);
+			}
+		});
+
+		progress.addEventListener("click", (event) => {
+			const segment = (event.target as Element).closest<HTMLButtonElement>("[data-seg]");
+			if (!segment || segment.disabled) return;
+			goTo(Array.from(progress.querySelectorAll("[data-seg]")).indexOf(segment));
+		});
+
+		form.addEventListener("click", (event) => {
+			const target = event.target as Element;
+			const stepButton = target.closest<HTMLElement>("[data-step-by]");
+			if (stepButton) {
+				const input = stepButton
+					.closest(".field")
+					?.querySelector<HTMLInputElement>("input.num");
+				if (input) stepNumber(input, stepButton.dataset.stepBy === "1" ? 1 : -1);
+			} else if (target.closest("[data-edit]")) {
+				showErrors({});
+				move({ phase: "ask", index: 0 }, { focus: true });
+			}
+		});
+
+		form.addEventListener("keydown", (event) => {
+			const target = event.target;
+			if (
+				target instanceof HTMLInputElement &&
+				target.classList.contains("num") &&
+				(event.key === "ArrowUp" || event.key === "ArrowDown")
+			) {
+				event.preventDefault();
+				stepNumber(target, event.key === "ArrowUp" ? 1 : -1);
+			}
+		});
+
+		// The plan reads like a deck: arrows turn its pages wherever the focus is.
+		document.addEventListener("keydown", (event) => {
+			if (phase !== "wrap" || event.altKey || event.ctrlKey || event.metaKey) return;
+			if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+			if (event.target instanceof HTMLInputElement) return;
+			// A dialog owns the keyboard while it is open.
+			if (event.target instanceof Element && event.target.closest("dialog")) return;
+			const to = index + (event.key === "ArrowRight" ? 1 : -1);
+			if (to >= 0 && to < deck().length) goTo(to);
+		});
+
+		form.addEventListener("input", (event) => {
+			if (event.target instanceof HTMLInputElement && event.target.classList.contains("num")) {
+				syncUnit(event.target);
+			}
+			if (event.target === endUnknown) {
+				syncEndUnknown({ replay: true });
+				showErrors({});
+			} else if (Object.keys(shownErrors).length > 0) {
+				// Fixed errors clear while typing, new ones only appear on "Suivant".
+				showErrors(
+					Object.fromEntries(
+						Object.entries(errorsOf(askSlides[index])).filter(
+							([name]) => name in shownErrors,
+						),
+					),
+				);
+			}
 		});
 
 		/** Pre-fills the form from a shared link and shows its plan when the values are valid. */
@@ -193,9 +638,20 @@ import NumberField from "./NumberField.astro";
 				if (value !== undefined) inputNamed(name).value = value;
 			}
 			syncEndUnknown();
-			if (validateInput(readRaw(), today).ok) form.requestSubmit();
+			for (const input of numberInputs) syncUnit(input);
+			if (validateInput(readRaw(), today).ok) {
+				// The plan is there from the first paint: no slide crosses the screen.
+				form.dataset.instant = "";
+				finish({ focus: false });
+				requestAnimationFrame(() =>
+					requestAnimationFrame(() => delete form.dataset.instant),
+				);
+			}
 		}
 
+		// A date picker greys out the days gone by, and the validation rejects them anyway.
+		missionEnd.min = renewalDate.min = todayInParis();
+		render();
 		syncEndUnknown();
 		if (location.search !== "") {
 			// Module scripts run in document order before DOMContentLoaded: wait for it
@@ -208,112 +664,3 @@ import NumberField from "./NumberField.astro";
 		}
 	}
 </script>
-
-<style>
-	.calculator {
-		display: grid;
-		gap: 1.25rem;
-	}
-
-	.calculator :global(.field) {
-		display: grid;
-		gap: 0.375rem;
-		justify-items: start;
-	}
-
-	.calculator :global(.field[hidden]) {
-		display: none;
-	}
-
-	.calculator .field--check {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.field--check input {
-		inline-size: 1.25rem;
-		block-size: 1.25rem;
-		margin: 0;
-		accent-color: var(--accent);
-	}
-
-	.calculator :global(label) {
-		font-weight: 600;
-	}
-
-	.calculator :global(.input-unit) {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.calculator :global(input:is([type="text"], [type="date"])) {
-		font: inherit;
-		font-size: max(1rem, 1em);
-		min-block-size: 3rem;
-		padding-inline: 0.75rem;
-		border: 1px solid var(--border-strong);
-		border-radius: 0.375rem;
-		background: var(--surface);
-		color: inherit;
-	}
-
-	.calculator :global(input[type="text"]) {
-		inline-size: 7ch;
-		text-align: end;
-	}
-
-	.calculator :global(input[aria-invalid="true"]) {
-		border: 2px solid var(--error);
-	}
-
-	.calculator :global(.error) {
-		margin: 0;
-		color: var(--error);
-		font-weight: 600;
-	}
-
-	.calculator :global(.error)::before {
-		content: "⚠ ";
-	}
-
-	.advanced {
-		padding: 0.75rem 1rem;
-		border: 1px solid var(--border);
-		border-radius: 0.5rem;
-	}
-
-	.advanced summary {
-		cursor: pointer;
-		font-weight: 600;
-		padding-block: 0.5rem;
-	}
-
-	.advanced :global(.field) {
-		margin-block-start: 1.25rem;
-	}
-
-	.advanced[open] {
-		padding-block-end: 1.25rem;
-	}
-
-	.privacy-note {
-		margin: 0;
-		color: var(--muted);
-		font-size: 0.9rem;
-	}
-
-	button[type="submit"] {
-		justify-self: start;
-		font: inherit;
-		font-weight: 700;
-		min-block-size: 3rem;
-		padding-inline: 1.5rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: var(--accent);
-		color: var(--on-accent);
-		cursor: pointer;
-	}
-</style>

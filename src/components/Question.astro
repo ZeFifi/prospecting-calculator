@@ -1,0 +1,23 @@
+---
+interface Props {
+	/** Id of the input the question labels. */
+	for: string;
+	text: string;
+}
+
+const { for: htmlFor, text } = Astro.props;
+// A French non-breaking space keeps "?" and ":" on the line of the word before.
+const words = text.replace(/ ([?:;!»])/g, "\u00a0$1").split(" ");
+---
+
+<label class="q" for={htmlFor}>
+	{
+		words.map((word, index) => (
+			<>
+				<span class="w">
+					<span class="w-i" style={`--i:${index}`}>{word}</span>
+				</span>{" "}
+			</>
+		))
+	}
+</label>

@@ -1,4 +1,6 @@
 ---
+import { ArrowUpRight } from "lucide-react";
+
 const ctaUrl = import.meta.env.PUBLIC_CTA_URL?.trim() ?? "";
 const label = import.meta.env.PUBLIC_CTA_LABEL?.trim() ?? "";
 
@@ -16,28 +18,11 @@ if (ctaUrl !== "") {
 
 {
 	href && (
-		<p class="cta">
-			<a href={href} data-cta>
+		<p class="rise" style="--i:3">
+			<a href={href} class="btn btn-ghost btn-lg" data-cta>
 				{label}
+				<ArrowUpRight aria-hidden="true" className="to-right size-5" />
 			</a>
 		</p>
 	)
 }
-
-<style>
-	.cta {
-		margin-block: 2rem;
-	}
-
-	.cta a {
-		display: inline-flex;
-		align-items: center;
-		min-block-size: 3rem;
-		padding-inline: 1.5rem;
-		border-radius: 0.375rem;
-		background: var(--accent);
-		color: var(--on-accent);
-		font-weight: 700;
-		text-decoration: none;
-	}
-</style>

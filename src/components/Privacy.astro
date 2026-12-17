@@ -1,18 +1,13 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Modal from "./Modal.astro";
 ---
 
-<BaseLayout
-	title="Confidentialité · Calculateur de prospection freelance"
-	description="Ce que deviennent tes chiffres : le calcul se fait dans ton navigateur, rien n'est envoyé ni stocké, et l'audience est mesurée sans cookie."
->
-	<h1>Confidentialité</h1>
-
-	<h2>Tes chiffres restent dans ton navigateur</h2>
+<Modal id="privacy" title="Confidentialité" wide>
+	<h4 class="info-subtitle">Tes chiffres restent dans ton navigateur</h4>
 	<p>
 		Le calcul se fait entièrement dans ton navigateur. Aucune valeur saisie (dates, délais,
 		taux, TJM) n'est envoyée à un serveur ni stockée, ni par ce site ni par un tiers. Le
-		site ne crée aucun cookie et n'écrit rien dans le stockage de ton navigateur.
+		site ne crée aucun cookie et n'enregistre rien dans le stockage de ton navigateur.
 	</p>
 	<p>
 		Pour que tu puisses rafraîchir la page, la mettre en favori ou la partager, tes valeurs
@@ -21,12 +16,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		dans ton navigateur.
 	</p>
 
-	<h2>Mesure d'audience</h2>
+	<h4 class="info-subtitle">Mesure d'audience</h4>
 	<p>
-		Le site compte ses visites avec <a href="https://www.goatcounter.com/">GoatCounter</a>,
-		un outil de mesure d'audience sans cookie. Il reçoit uniquement :
+		Le site compte ses visites avec <a href="https://posthog.com/">PostHog</a> (hébergé dans
+		l'Union européenne), sans cookie ni stockage dans ton navigateur. Il reçoit uniquement :
 	</p>
-	<ul>
+	<ul class="info-list">
 		<li>l'adresse de la page, sans les paramètres qui contiennent tes valeurs ;</li>
 		<li>le titre de la page et la largeur de ton écran ;</li>
 		<li>le site d'où tu viens, sans ses paramètres ;</li>
@@ -36,19 +31,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		</li>
 	</ul>
 	<p>
-		Comme pour toute requête web, GoatCounter voit aussi ton adresse IP et ton navigateur. Il
-		en déduit le pays, le navigateur et le système, sans enregistrer l'adresse IP ni
-		l'identifiant de ton navigateur, et ne conserve que des totaux par jour. Les détails sont
-		dans <a href="https://www.goatcounter.com/help/privacy">sa politique de confidentialité</a>.
+		Comme pour toute requête web, PostHog reçoit aussi ton adresse IP et ton navigateur. Le
+		site lui demande de ne pas en déduire ta localisation et de ne créer aucun profil. Un
+		identifiant aléatoire, qui n'existe que le temps de la visite, distingue les pages
+		ouvertes. Les détails sont dans <a href="https://posthog.com/privacy">sa politique de confidentialité</a>.
 	</p>
 	<p>
 		Aucune de ces données ne permet de t'identifier, et aucune ne contient une valeur que tu
 		as saisie.
 	</p>
 
-	<h2>Hébergement</h2>
+	<h4 class="info-subtitle">Hébergement</h4>
 	<p>
 		Le site est hébergé par GitHub Pages, qui traite les données techniques de connexion
 		(adresse IP notamment) pour servir les pages, selon <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa déclaration de confidentialité</a>.
 	</p>
-</BaseLayout>
+</Modal>

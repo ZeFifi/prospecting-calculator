@@ -1,28 +1,64 @@
 ---
+import { Minus, Plus } from "lucide-react";
 import type { NumberField } from "../lib/types";
 import { NUMBER_RULES } from "../lib/validate";
+import Question from "./Question.astro";
 
 interface Props {
 	name: NumberField;
-	label: string;
+	question: string;
+	/** Plural form of the unit, used from 2 on. */
 	unit?: string;
+	/** Singular form of the unit, used for 0 and 1. */
+	unitOne?: string;
+	hint?: string;
+	/** "2 / 9": where this question sits in the flow. */
+	position: string;
 }
 
-const { name, label, unit } = Astro.props;
+const { name, question, unit, unitOne, hint, position } = Astro.props;
+const { min, max, default: initial } = NUMBER_RULES[name];
+// A daily rate moves by 10 € a click, every other answer by 1.
+const step = name === "dailyRate" ? 10 : 1;
+const words = question.split(" ").length;
 ---
 
 <div class="field" data-field={name}>
-	<label for={name}>{label}</label>
-	<span class="input-unit">
-		<input
-			id={name}
-			name={name}
-			type="text"
-			inputmode="numeric"
-			autocomplete="off"
-			value={NUMBER_RULES[name].default?.toString() ?? ""}
-		/>
-		{unit && <span>{unit}</span>}
-	</span>
+	<p class="kicker rise" style="--i:0" aria-hidden="true">{position}</p>
+	<Question for={name} text={question} />
+	<div class="answer-row rise" style={`--i:${words + 1}`}>
+		<div class="number-group">
+			<input
+				id={name}
+				name={name}
+				class="num"
+				type="text"
+				inputmode="numeric"
+				autocomplete="off"
+				placeholder={initial === undefined ? "—" : undefined}
+				aria-describedby={hint ? `${name}-hint` : undefined}
+				value={initial?.toString() ?? ""}
+				data-min={min}
+				data-max={max}
+				data-step={step}
+			/>
+			{
+				unit && (
+					<span class="unit" data-one={unitOne} data-many={unit}>
+						{initial !== undefined && initial < 2 && unitOne ? unitOne : unit}
+					</span>
+				)
+			}
+		</div>
+		<div class="stepper">
+			<button type="button" class="round" data-step-by="-1" aria-label="Diminuer">
+				<Minus aria-hidden="true" className="size-6" />
+			</button>
+			<button type="button" class="round" data-step-by="1" aria-label="Augmenter">
+				<Plus aria-hidden="true" className="size-6" />
+			</button>
+		</div>
+	</div>
+	{hint && <p id={`${name}-hint`} class="hint rise" style={`--i:${words + 2}`}>{hint}</p>}
 	<p class="error" id={`${name}-error`} hidden></p>
 </div>

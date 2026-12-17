@@ -1,6 +1,7 @@
 ---
 import CalculatorForm from "../components/CalculatorForm.astro";
 import Faq from "../components/Faq.astro";
+import HowItWorks from "../components/HowItWorks.astro";
 import PlanResult from "../components/PlanResult.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -10,104 +11,20 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-	<h1>Quand recommencer à prospecter avant la fin de ta mission ?</h1>
-	<p class="lead">
-		Indique la fin de ta mission et ton délai habituel de signature : le calculateur compte à
-		rebours et te donne la date où reprendre la prospection, le nombre de propositions à avoir
-		en cours et le rythme à tenir chaque semaine.
-	</p>
+	<CalculatorForm slot="stage">
+		<PlanResult />
+	</CalculatorForm>
 
-	<CalculatorForm />
-	<PlanResult />
-
-	<article class="content">
-		<section aria-labelledby="why-title">
-			<h2 id="why-title">Pourquoi le creux revient après chaque mission</h2>
-			<p>
-				Pendant une mission, la prospection s'arrête : le client occupe tes journées et ton
-				pipeline se vide sans bruit. Quand la fin approche, il faut plusieurs semaines pour
-				passer d'un premier échange à une signature, puis encore du temps avant le premier
-				jour facturé.
-			</p>
-			<p>
-				En France, l'intercontrat dure en moyenne <a href="https://www.hire-balt.com/fr/blog/bench-time-is-not-a-sourcing-problem">41 jours selon Hire-Balt</a>.
-				D'où le conseil de reprendre la prospection <a href="https://fincy.io/fr/blog/comment-trouver-des-missions-en-freelance-finance-guide-complet">6 à 8 semaines avant la fin de mission, selon Fincy</a>.
-				La bonne date dépend pourtant de ton propre délai de signature : c'est lui que le
-				calculateur prend en compte.
-			</p>
-		</section>
-
-		<section aria-labelledby="formula-title">
-			<h2 id="formula-title">La formule, en clair</h2>
-			<ol>
-				<li>On part de la date de fin de mission, ou du prochain point de renouvellement.</li>
-				<li>
-					On retire ton délai de démarrage, entre la signature et le premier jour facturé :
-					c'est la date limite de signature.
-				</li>
-				<li>
-					On retire ton délai habituel de signature : c'est le dernier jour pour ouvrir de
-					nouveaux échanges.
-				</li>
-				<li>
-					On retire ta marge de sécurité : c'est la date où recommencer à prospecter, ramenée
-					au lundi de sa semaine.
-				</li>
-			</ol>
-			<p>
-				Pour le volume, si tu signes 1 proposition sur 3, il te faut 3 propositions en cours,
-				avec environ 70 % de chances d'en signer au moins une. Le calculateur indique combien en
-				viser pour atteindre 80 %. Il en déduit le nombre d'échanges à ouvrir, selon le nombre
-				d'échanges qu'il te faut pour obtenir une proposition, et les répartit sur les semaines
-				qui restent avant la date limite.
-			</p>
-			<p>
-				La méthode suit le conseil du <a href="https://matomen.com/guides/entre-deux-missions">guide Matomen « Entre deux missions »</a> :
-				partir de la date de fin et compter à rebours avec tes propres délais.
-			</p>
-		</section>
-
-		<section aria-labelledby="wake-up-title">
-			<h2 id="wake-up-title">Comment utiliser la liste « À réveiller »</h2>
-			<p>
-				Les premières signatures viennent presque toujours de personnes qui te connaissent
-				déjà. Avant de démarcher des inconnus, reprends la liste dans l'ordre : clients passés
-				satisfaits, contacts qui t'ont répondu « pas maintenant », propositions restées sans
-				réponse, puis ton client actuel, à qui tu peux demander une recommandation ou proposer
-				une deuxième phase.
-			</p>
-			<p>
-				Tant que tu es en avance, une personne par semaine suffit. Si tu es en retard,
-				commence par elles cette semaine, puis construis une liste ciblée d'entreprises.
-			</p>
-		</section>
-
+	<Fragment slot="topbar">
+		<div class="topbar-actions">
+			<button type="button" class="kicker pill-btn" aria-haspopup="dialog" data-modal-open="how-it-works">
+				Comment ça marche
+			</button>
+			<button type="button" class="kicker pill-btn" aria-haspopup="dialog" data-modal-open="faq">
+				FAQ
+			</button>
+		</div>
+		<HowItWorks />
 		<Faq />
-	</article>
+	</Fragment>
 </BaseLayout>
-
-<style>
-	.lead {
-		font-size: 1.125rem;
-		margin-block-end: 2rem;
-	}
-
-	.content {
-		margin-block-start: 3.5rem;
-		padding-block-start: 1rem;
-		border-block-start: 1px solid var(--border);
-	}
-
-	.content :global(section) {
-		margin-block-start: 2.5rem;
-	}
-
-	.content :global(h2) {
-		font-size: 1.5rem;
-	}
-
-	.content :global(h3) {
-		font-size: 1.125rem;
-		margin-block: 1.5rem 0.5rem;
-	}
-</style>

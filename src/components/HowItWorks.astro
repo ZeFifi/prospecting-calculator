@@ -1,0 +1,41 @@
+---
+import Modal from "./Modal.astro";
+---
+
+<Modal id="how-it-works" title="Comment ça marche" wide>
+	<p class="lead-text">
+		Indique la fin de ta mission et ton délai habituel de signature : le calculateur compte à
+		rebours et te donne la date où reprendre la prospection, le nombre de propositions à avoir
+		en cours et le rythme à tenir chaque semaine.
+	</p>
+
+	<h4 class="info-subtitle">La formule, en clair</h4>
+	<ol role="list" class="page-steps">
+		<li><p>On part de la date de fin de mission, ou du prochain point de renouvellement.</p></li>
+		<li>
+			<p>
+				On retire ton délai de démarrage, entre la signature et le premier jour facturé :
+				c'est la date limite de signature.
+			</p>
+		</li>
+		<li>
+			<p>
+				On retire ton délai habituel de signature : c'est le dernier jour pour ouvrir de
+				nouveaux échanges.
+			</p>
+		</li>
+		<li>
+			<p>
+				On retire ta marge de sécurité : c'est la date où recommencer à prospecter, ramenée
+				au lundi de sa semaine.
+			</p>
+		</li>
+	</ol>
+	<p>
+		Pour le volume, si tu signes 1 proposition sur 3, il te faut 3 propositions en cours,
+		avec environ 70 % de chances d'en signer au moins une. Le calculateur indique combien en
+		viser pour atteindre 80 %. Il en déduit le nombre d'échanges à ouvrir, selon le nombre
+		d'échanges qu'il te faut pour obtenir une proposition, et les répartit sur les semaines
+		qui restent avant la date limite.
+	</p>
+</Modal>

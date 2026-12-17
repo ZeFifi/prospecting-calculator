@@ -1,4 +1,7 @@
 ---
+import { ChevronDown } from "lucide-react";
+import Modal from "./Modal.astro";
+
 /** Visible FAQ and its FAQPage JSON-LD, built from the same entries so they never drift apart. */
 const entries = [
 	{
@@ -35,15 +38,43 @@ const jsonLd = {
 };
 ---
 
-<section aria-labelledby="faq-title">
-	<h2 id="faq-title">Questions fréquentes</h2>
-	{
-		entries.map(({ question, answer }) => (
-			<>
-				<h3>{question}</h3>
-				<p>{answer}</p>
-			</>
-		))
+<Modal id="faq" title="Questions fréquentes" wide>
+	<div class="border-t border-blue-100">
+		{
+			entries.map(({ question, answer }) => (
+				<details name="faq" class="group border-b border-blue-100">
+					<summary class="flex min-h-11 cursor-pointer list-none items-start gap-3 rounded-sm py-3 font-medium text-pretty underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 [&::-webkit-details-marker]:hidden">
+						<ChevronDown
+							aria-hidden="true"
+							className="mt-1 size-4 shrink-0 -rotate-90 text-blue-600 transition-transform duration-200 group-open:rotate-0 motion-reduce:transition-none"
+						/>
+						<span>{question}</span>
+					</summary>
+					<p class="pb-4 pl-7 leading-7 text-pretty">{answer}</p>
+				</details>
+			))
+		}
+	</div>
+</Modal>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+	/* Slide open/closed where ::details-content and interpolate-size exist; elsewhere it just toggles. */
+	details::details-content {
+		interpolate-size: allow-keywords;
+		overflow: clip;
+		contain: layout;
 	}
-	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-</section>
+
+	details:not([open])::details-content {
+		block-size: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		details::details-content {
+			transition:
+				block-size 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+				content-visibility 0.25s allow-discrete;
+		}
+	}
+</style>
