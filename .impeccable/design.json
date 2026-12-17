@@ -1,0 +1,288 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-16T12:00:00Z",
+	"title": "Design System: Calculateur de prospection freelance",
+	"extensions": {
+		"colorMeta": {
+			"paper": {
+				"role": "neutral",
+				"displayName": "Paper",
+				"canonical": "light-dark(oklch(0.993 0.003 250), oklch(0.23 0.05 262))",
+				"tonalRamp": [
+					"oklch(0.15 0.02 262)",
+					"oklch(0.23 0.05 262)",
+					"oklch(0.3 0.02 258)",
+					"oklch(0.45 0.015 255)",
+					"oklch(0.6 0.01 252)",
+					"oklch(0.75 0.008 250)",
+					"oklch(0.88 0.005 250)",
+					"oklch(0.95 0.003 250)"
+				]
+			},
+			"ink": {
+				"role": "neutral",
+				"displayName": "Ink",
+				"canonical": "light-dark(oklch(0.22 0.02 262), oklch(0.95 0.008 250))",
+				"tonalRamp": [
+					"oklch(0.15 0.015 262)",
+					"oklch(0.22 0.02 262)",
+					"oklch(0.35 0.02 262)",
+					"oklch(0.47 0.02 260)",
+					"oklch(0.6 0.015 258)",
+					"oklch(0.73 0.012 255)",
+					"oklch(0.85 0.01 252)",
+					"oklch(0.95 0.008 250)"
+				]
+			},
+			"sheet": {
+				"role": "neutral",
+				"displayName": "Sheet",
+				"canonical": "light-dark(oklch(1 0 0), oklch(0.26 0.052 262))"
+			},
+			"planner-ink-blue": {
+				"role": "primary",
+				"displayName": "Planner Ink Blue",
+				"canonical": "light-dark(oklch(0.48 0.13 258), oklch(0.76 0.1 255))",
+				"tonalRamp": [
+					"oklch(0.15 0.05 258)",
+					"oklch(0.27 0.09 258)",
+					"oklch(0.38 0.12 258)",
+					"oklch(0.48 0.13 258)",
+					"oklch(0.6 0.12 256)",
+					"oklch(0.76 0.1 255)",
+					"oklch(0.87 0.05 255)",
+					"oklch(0.95 0.02 255)"
+				]
+			},
+			"planner-ink-blue-foreground": {
+				"role": "primary",
+				"displayName": "On Ink Blue",
+				"canonical": "light-dark(oklch(0.99 0.003 250), oklch(0.2 0.03 262))"
+			},
+			"wash-blue": {
+				"role": "neutral",
+				"displayName": "Wash Blue",
+				"canonical": "light-dark(oklch(0.955 0.015 255), oklch(0.31 0.055 262))"
+			},
+			"wash-blue-foreground": {
+				"role": "neutral",
+				"displayName": "On Wash Blue",
+				"canonical": "light-dark(oklch(0.32 0.08 260), oklch(0.9 0.02 255))"
+			},
+			"muted-wash": {
+				"role": "neutral",
+				"displayName": "Muted Wash",
+				"canonical": "light-dark(oklch(0.965 0.008 255), oklch(0.29 0.05 262))"
+			},
+			"pencil-grey": {
+				"role": "neutral",
+				"displayName": "Pencil Grey",
+				"canonical": "light-dark(oklch(0.47 0.03 260), oklch(0.76 0.03 255))"
+			},
+			"accent-wash": {
+				"role": "neutral",
+				"displayName": "Accent Wash",
+				"canonical": "light-dark(oklch(0.95 0.02 255), oklch(0.33 0.055 262))"
+			},
+			"deadline-red": {
+				"role": "tertiary",
+				"displayName": "Deadline Red",
+				"canonical": "light-dark(oklch(0.53 0.19 27), oklch(0.72 0.16 25))",
+				"tonalRamp": [
+					"oklch(0.15 0.06 27)",
+					"oklch(0.28 0.12 27)",
+					"oklch(0.4 0.17 27)",
+					"oklch(0.53 0.19 27)",
+					"oklch(0.64 0.17 26)",
+					"oklch(0.72 0.16 25)",
+					"oklch(0.85 0.08 25)",
+					"oklch(0.95 0.03 25)"
+				]
+			},
+			"pale-ruling": {
+				"role": "neutral",
+				"displayName": "Pale Ruling",
+				"canonical": "light-dark(oklch(0.87 0.035 255), oklch(0.38 0.05 262))"
+			},
+			"field-outline": {
+				"role": "neutral",
+				"displayName": "Field Outline",
+				"canonical": "light-dark(oklch(0.6 0.06 258), oklch(0.62 0.05 258))"
+			},
+			"highlighter": {
+				"role": "secondary",
+				"displayName": "Highlighter",
+				"canonical": "oklch(0.92 0.16 100)",
+				"tonalRamp": [
+					"oklch(0.15 0.04 100)",
+					"oklch(0.3 0.08 100)",
+					"oklch(0.45 0.11 100)",
+					"oklch(0.6 0.13 100)",
+					"oklch(0.75 0.15 100)",
+					"oklch(0.85 0.16 100)",
+					"oklch(0.92 0.16 100)",
+					"oklch(0.96 0.08 100)"
+				]
+			},
+			"highlighter-foreground": {
+				"role": "secondary",
+				"displayName": "On Highlighter",
+				"canonical": "oklch(0.22 0.02 262)"
+			},
+			"navy-cover": {
+				"role": "neutral",
+				"displayName": "Navy Cover",
+				"canonical": "oklch(0.29 0.06 262)"
+			},
+			"cover-foreground": {
+				"role": "neutral",
+				"displayName": "On Cover",
+				"canonical": "oklch(0.97 0.008 250)"
+			},
+			"margin-rule": {
+				"role": "neutral",
+				"displayName": "Margin Rule",
+				"canonical": "light-dark(oklch(0.72 0.13 20), oklch(0.55 0.12 20))"
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Page title (h1); 2.0736rem below 64rem."
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "Section headings (h2)."
+			},
+			"title": {
+				"displayName": "Title",
+				"purpose": "Sub-sections (h3)."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "All reading text, tabular numerals."
+			},
+			"figure": {
+				"displayName": "Figure",
+				"purpose": "Result numbers, condensed and right-aligned in the 3rem margin column."
+			},
+			"label": {
+				"displayName": "Margin Label",
+				"purpose": "Week numbers in the planner margin and weekly pace."
+			}
+		},
+		"shadows": [],
+		"motion": [
+			{
+				"name": "chevron-rotate",
+				"value": "transform 200ms",
+				"purpose": "FAQ and advanced-settings chevron; removed under prefers-reduced-motion."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "sm",
+				"value": "40rem"
+			},
+			{
+				"name": "md",
+				"value": "48rem"
+			},
+			{
+				"name": "lg",
+				"value": "64rem"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Primary Button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "The single submit action of the calculator.",
+			"html": "<button class=\"ds-btn-primary\">Calculer mon plan</button>",
+			"css": ".ds-btn-primary { height: 3rem; padding: 0 1.5rem; border: 1px solid transparent; border-radius: 0.375rem; background: var(--primary); color: var(--primary-foreground); font: 600 1rem/1 'Archivo Variable', system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary) 80%, transparent); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
+		},
+		{
+			"name": "Outline Button",
+			"kind": "button",
+			"refersTo": "button-outline",
+			"description": "Secondary result actions: copy link, add to calendar.",
+			"html": "<button class=\"ds-btn-outline\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>Copier le lien</button>",
+			"css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--background); color: var(--foreground); font: 500 1rem/1 'Archivo Variable', system-ui, sans-serif; cursor: pointer; } .ds-btn-outline:hover { background: var(--muted); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-outline:active { transform: translateY(1px); }"
+		},
+		{
+			"name": "Date Input",
+			"kind": "input",
+			"refersTo": "input-field",
+			"description": "Labelled form field, 44px tall on the sheet surface.",
+			"html": "<label class=\"ds-label\" for=\"ds-end\">Ta mission se termine le</label><input id=\"ds-end\" class=\"ds-input\" type=\"date\">",
+			"css": ".ds-label { display: block; margin-bottom: 0.5rem; font: 500 1rem/1.375 'Archivo Variable', system-ui, sans-serif; color: var(--foreground); } .ds-input { box-sizing: border-box; width: 100%; height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--input); border-radius: 0.3rem; background: var(--card); color: var(--foreground); font: 400 1rem 'Archivo Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-input:hover { border-color: var(--primary); } .ds-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-input[aria-invalid=true] { border-color: var(--destructive); }"
+		},
+		{
+			"name": "FAQ Accordion",
+			"kind": "custom",
+			"description": "Native exclusive details list styled like a shadcn Accordion.",
+			"html": "<div class=\"ds-faq\"><details name=\"ds-faq\" open><summary><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg><span>Combien de propositions faut-il avoir en cours ?</span></summary><p>Autant que ton taux de signature l'exige.</p></details><details name=\"ds-faq\"><summary><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg><span>Mes chiffres sont-ils enregistrés ?</span></summary><p>Non. Le calcul se fait dans ton navigateur.</p></details></div>",
+			"css": ".ds-faq { border-top: 1px solid var(--border); font-family: 'Archivo Variable', system-ui, sans-serif; color: var(--foreground); } .ds-faq details { border-bottom: 1px solid var(--border); } .ds-faq summary { display: flex; gap: 0.75rem; align-items: flex-start; min-height: 2.75rem; padding: 0.75rem 0; font-weight: 500; list-style: none; cursor: pointer; text-underline-offset: 4px; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:hover { text-decoration: underline; } .ds-faq summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; } .ds-faq svg { margin-top: 0.25rem; flex-shrink: 0; color: var(--primary); transform: rotate(-90deg); transition: transform 200ms; } .ds-faq details[open] svg { transform: none; } .ds-faq p { margin: 0; padding: 0 0 1rem 1.75rem; line-height: 1.75; }"
+		},
+		{
+			"name": "Planner Week Lines",
+			"kind": "custom",
+			"refersTo": "week-line-prospecting",
+			"description": "Signature timeline: one ruled line per ISO week, prospecting weeks highlighted.",
+			"html": "<ol class=\"ds-planner\"><li><span class=\"ds-wk\">S38</span><div class=\"ds-body ds-hl\"><span><time>15 sept.</time> : reprendre la prospection</span></div><span class=\"ds-pace ds-hl\">3 échanges</span></li><li><span class=\"ds-wk\">S39</span><div class=\"ds-body ds-hl\"></div><span class=\"ds-pace ds-hl\">3 échanges</span></li><li><span class=\"ds-wk\"></span><div class=\"ds-body ds-idle\">3 semaines</div><span class=\"ds-pace\"></span></li><li><span class=\"ds-wk\">S43</span><div class=\"ds-body\"><span class=\"ds-deadline\"><time>24 oct.</time> : signer au plus tard</span></div><span class=\"ds-pace\"></span></li></ol>",
+			"css": ".ds-planner { list-style: none; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--card); color: var(--card-foreground); font-family: 'Archivo Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-planner li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 5rem; min-height: 2.75rem; border-bottom: 1px solid var(--border); } .ds-planner li:last-child { border-bottom: 0; } .ds-wk { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; border-right: 1px solid var(--margin-rule); font-size: 0.875rem; font-weight: 600; font-stretch: condensed; color: var(--primary); } .ds-body { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; } .ds-body time { font-weight: 600; } .ds-hl { background: var(--highlight); color: var(--highlight-foreground); } .ds-pace { display: flex; align-items: center; justify-content: flex-end; padding: 0 0.5rem; border-left: 1px solid var(--border); font-size: 0.875rem; font-weight: 600; font-stretch: condensed; } .ds-idle { font-size: 0.875rem; color: var(--muted-foreground); } .ds-deadline { color: var(--destructive); }"
+		},
+		{
+			"name": "Site Cover",
+			"kind": "nav",
+			"refersTo": "site-cover",
+			"description": "Navy planner-cover header band with the theme switch.",
+			"html": "<header class=\"ds-cover\"><a href=\"#\">Calculateur de prospection</a><button class=\"ds-theme\" aria-label=\"Passer au thème sombre\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg></button></header>",
+			"css": ".ds-cover { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; background: var(--cover); color: var(--cover-foreground); font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-cover a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 600; text-decoration: none; } .ds-cover a:hover { text-decoration: underline; } .ds-theme { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.375rem; background: transparent; color: inherit; cursor: pointer; } .ds-theme:hover { background: color-mix(in oklch, var(--cover-foreground) 10%, transparent); } .ds-cover :focus-visible { outline: 2px solid color-mix(in oklch, var(--cover-foreground) 60%, transparent); outline-offset: 2px; }"
+		}
+	],
+	"narrative": {
+		"northStar": "Le Semainier",
+		"overview": "The site is a paper weekly planner. By day it is ruled planner paper, cool white with pale blue lines and the red vertical margin line down the left of every page; by night it is the same planner under a desk lamp, deep navy paper with lighter ink. The answer a freelancer gets is literally written into the planner: one ruled line per ISO week, the week number in the margin, the prospecting weeks marked with a yellow highlighter.\n\nEverything is drawn with ink and rules, not lifted with shadows. Structure comes from 1px pale-blue rules between lines and around panels, a navy cover band at the top of the page, and condensed tabular numerals that read like handwritten week numbers. Colour is spent sparingly: ink blue for action and links, highlighter yellow for the weeks you must prospect, red for the deadline and for errors.\n\nshadcn/ui primitives (Base UI Button, Input, Label) are rendered to static HTML at build time; there is no client React. The interactive layer is a few small scripts.",
+		"keyCharacteristics": [
+			"Ruled-paper surfaces: 1px rules, 44px (2.75rem) lines, red margin rule.",
+			"One family, Archivo Variable, with the `wdth` axis condensed for numbers in the margin.",
+			"Tabular numerals everywhere (`font-variant-numeric: tabular-nums` on `body`).",
+			"Light and dark are the same palette expressed as `light-dark()` pairs; the highlighter pigment does not change.",
+			"Flat: no box shadows anywhere in the system."
+		],
+		"rules": [
+			{
+				"name": "The Highlighter Rule",
+				"body": "Yellow highlighter marks only the weeks in which the freelancer must prospect (from the restart week to the latest week to open conversations), plus text selection. Nothing decorative is ever highlighted.",
+				"section": "colors"
+			},
+			{
+				"name": "The Red Ink Rule",
+				"body": "Deadline Red is reserved for the signature deadline and for validation errors. The deadline date is never drawn red on top of the highlighter; inside a highlighted week it stays ink.",
+				"section": "colors"
+			},
+			{
+				"name": "The Ruled Paper Rule",
+				"body": "Separate things with a 1px rule, never with a shadow. If a block needs to stand apart, give it a border and the Sheet surface.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"Do draw separation with 1px `--border` rules and the `--card` surface.",
+			"Do keep every interactive row and control at least 44px (2.75rem) tall.",
+			"Do set numbers in tabular figures, and in the condensed width when they sit in a margin or are a headline figure.",
+			"Do define any new colour as a `light-dark()` pair in `src/styles/global.css` and expose it through `@theme inline`.",
+			"Do render shadcn components statically; reach for native elements (`<details>`, checkboxes) before client JS."
+		],
+		"donts": [
+			"Don't use the highlighter for anything but prospecting weeks and selection.",
+			"Don't use Deadline Red for anything but the signature deadline and errors, and never on top of the highlighter.",
+			"Don't add box shadows or glows.",
+			"Don't introduce a second typeface; vary weight and width instead.",
+			"Don't toggle theme classes; drive the scheme only through the `color-scheme` meta."
+		]
+	}
+}

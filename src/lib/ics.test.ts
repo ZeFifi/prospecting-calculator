@@ -75,6 +75,28 @@ describe("buildIcs", () => {
 		expect(all[0]).toContain("UID:latest-open-2027-02-17@zefifi.github.io");
 	});
 
+	it("creates the restart and the end events once it is late", () => {
+		const plan = computePlan(input, "2027-03-01");
+		if (plan.state !== "late")
+			throw new Error(`unexpected state ${plan.state}`);
+		const all = events(buildIcs(plan, input, pageUrl));
+		expect(all).toHaveLength(2);
+		expect(all[0]).toEqual(
+			expect.arrayContaining([
+				"UID:restart-2027-03-01@zefifi.github.io",
+				"DTSTART:20270301T080000Z",
+				"SUMMARY:Recommencer à prospecter",
+			]),
+		);
+		expect(all[1]).toEqual(
+			expect.arrayContaining([
+				"UID:end-2027-03-31@zefifi.github.io",
+				"DTSTART:20270331T070000Z",
+				"SUMMARY:Fin de mission",
+			]),
+		);
+	});
+
 	it("uses the summer offset for summer dates", () => {
 		const summer: Input = { ...input, missionEnd: "2027-09-30" };
 		const ics = buildIcs(actionable(summer, "2026-12-16"), summer, pageUrl);

@@ -1,0 +1,45 @@
+---
+/**
+ * A grid of dots drawn in CSS, with a few soft lights that take turns turning
+ * dots to the glow color, and a light that follows the pointer. Decoration only:
+ * it sits behind its parent (which must be positioned) and lets every click through.
+ */
+const LIGHTS = 9;
+// Golden-ratio steps spread the lights over the box without a random generator,
+// so the server and the browser render the same markup.
+const fraction = (value: number) => value - Math.floor(value);
+const lights = Array.from({ length: LIGHTS }, (_, index) => ({
+	x: Math.round(fraction(0.15 + index * 0.618034) * 100),
+	y: Math.round(fraction(0.35 + index * 0.381966 * 1.7) * 100),
+	duration: 6 + (index % 4) * 1.5,
+	delay: -index * 2.3,
+}));
+---
+
+<div class="dots" aria-hidden="true" data-dots>
+	<i class="dots-layer"></i>
+	{
+		lights.map(({ x, y, duration, delay }) => (
+			<i
+				class="dots-layer dots-light"
+				style={`--x:${x}%;--y:${y}%;--t:${duration}s;--d:${delay}s`}
+			/>
+		))
+	}
+	<i class="dots-layer dots-pointer"></i>
+</div>
+
+<script>
+	const dots = document.querySelector<HTMLElement>("[data-dots]");
+	const shell = dots?.parentElement;
+	if (dots && shell) {
+		shell.addEventListener("pointermove", (event) => {
+			if (event.pointerType === "touch") return;
+			const box = dots.getBoundingClientRect();
+			dots.style.setProperty("--px", `${event.clientX - box.left}px`);
+			dots.style.setProperty("--py", `${event.clientY - box.top}px`);
+			dots.dataset.near = "";
+		});
+		shell.addEventListener("pointerleave", () => delete dots.dataset.near);
+	}
+</script>

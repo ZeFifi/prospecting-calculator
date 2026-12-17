@@ -1,110 +1,353 @@
 ---
+import { CalendarPlus, Info, Link as LinkIcon, Pencil } from "lucide-react";
 import CallToAction from "./CallToAction.astro";
+import Modal from "./Modal.astro";
+
+const slide = {
+	class: "slide",
+	"data-slide": "wrap",
+	"data-state": "next",
+	role: "group",
+	inert: true,
+} as const;
 ---
 
-<section id="plan-result" class="result" aria-labelledby="result-title">
-	<h2 id="result-title" class="visually-hidden">Ton plan</h2>
-	<div aria-live="polite">
-		<p class="headline" data-headline></p>
+<!-- The plan, told as slides after the last question. Lives inside the form, filled by `plan:computed`. -->
+<section {...slide} data-key="headline" aria-label="Ton plan">
+	<div class="slide-inner">
+		<p class="kicker rise" style="--i:0">Ton plan</p>
+		<h2 class="display rise" style="--i:1" tabindex="-1" data-focus data-headline></h2>
 	</div>
+</section>
 
-	<div data-details hidden>
-		<dl class="figures">
+<section {...slide} data-key="proposals" aria-label="Propositions à avoir en cours">
+	<div class="slide-inner">
+		<div class="split">
 			<div class="figure">
-				<dt>Propositions à avoir en cours</dt>
-				<dd class="figure-value" data-proposals-needed></dd>
-				<dd class="figure-note" data-probability></dd>
+				<h2 class="figure-label rise" style="--i:0" tabindex="-1" data-focus data-proposals-label>Propositions à avoir en cours</h2>
+				<p class="big-num rise" style="--i:1" data-proposals-needed data-count="0">0</p>
+				<p class="figure-note rise" style="--i:2" data-probability></p>
 			</div>
-			<div class="figure">
-				<dt>Échanges à ouvrir</dt>
-				<dd class="figure-value" data-conv-to-open></dd>
+			<div class="gauge rise" style="--i:3" aria-hidden="true" data-ring>
+				<svg viewBox="0 0 120 120">
+					<circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+					<circle class="gauge-fill" cx="60" cy="60" r="52" pathLength="100"></circle>
+				</svg>
+				<p class="gauge-value"><span><span data-ring-percent data-count="0">0</span>&nbsp;%</span></p>
 			</div>
-			<div class="figure" data-pace>
-				<dt>Échanges par semaine</dt>
-				<dd class="figure-value" data-weekly-pace></dd>
-			</div>
-			<div class="figure figure--covered" data-covered hidden>
-				<dt class="visually-hidden">Rythme</dt>
-				<dd>Ton pipeline couvre la suite, garde ton créneau hebdo</dd>
-			</div>
-		</dl>
-
-		<p class="cost" data-cost hidden></p>
-
-		<div class="actions">
-			<button type="button" class="button-secondary" data-add-to-calendar hidden>
-				Ajouter à mon agenda
-			</button>
-			<button type="button" class="button-secondary" data-copy-link>Copier le lien</button>
-			<p class="action-status" role="status" data-copy-status></p>
 		</div>
+	</div>
+</section>
 
-		<div data-timeline hidden>
-			<h3>Tes dates clés</h3>
-			<ol class="timeline" data-timeline-list></ol>
+<section {...slide} data-key="conversations" aria-label="Échanges à ouvrir">
+	<div class="slide-inner">
+		<div class="figure">
+			<h2 class="figure-label rise" style="--i:0" tabindex="-1" data-focus data-conv-label>Échanges à ouvrir</h2>
+			<p class="big-num rise" style="--i:1" data-conv-to-open data-count="0">0</p>
 		</div>
+	</div>
+</section>
 
-		<div data-urgency hidden>
-			<h3>Par où commencer</h3>
-			<ol class="urgency">
-				<li>Contacte d'abord les personnes qui te connaissent déjà : anciens clients, collègues, apporteurs d'affaires.</li>
-				<li>Relance les propositions envoyées ces derniers mois.</li>
-				<li>
-					Construis une liste ciblée d'entreprises à partir du répertoire SIRENE, sur <a href="https://annuaire-entreprises.data.gouv.fr/">l'Annuaire des Entreprises</a>.
+<section {...slide} data-key="pace" aria-label="Rythme">
+	<div class="slide-inner">
+		<div class="figure" data-pace>
+			<h2 class="figure-label rise" style="--i:0" tabindex="-1" data-focus data-pace-label>Échanges par semaine</h2>
+			<p class="big-num rise" style="--i:1" data-weekly-pace data-count="0">0</p>
+		</div>
+		<h2 class="display display-sm rise" style="--i:0" tabindex="-1" data-focus data-covered hidden>
+			Ton pipeline couvre la suite, garde ton créneau hebdo
+		</h2>
+	</div>
+</section>
+
+<section {...slide} data-key="cost" aria-label="Coût de l'attente" data-skip>
+	<div class="slide-inner">
+		<div class="figure">
+			<div class="figure-head">
+				<h2 class="figure-label rise" style="--i:0" tabindex="-1" data-focus data-cost-label></h2>
+				<button
+					type="button"
+					class="info-btn rise"
+					style="--i:0"
+					aria-label="Comment est calculé ce montant ?"
+					aria-haspopup="dialog"
+					data-modal-open="cost-method"
+				>
+					<Info aria-hidden="true" className="size-6" />
+				</button>
+			</div>
+			<p class="big-num big-num-amount rise" style="--i:1" data-cost-amount></p>
+			<p class="figure-note rise" style="--i:2" data-cost-note></p>
+		</div>
+		<Modal id="cost-method" title="Comment est calculé ce montant ?">
+			<div class="contents" data-cost-method></div>
+		</Modal>
+	</div>
+</section>
+
+<section {...slide} data-key="timeline" aria-label="Tes dates clés" data-skip>
+	<div class="slide-inner">
+		<div class="split split-even">
+			<h2 class="display display-sm rise" style="--i:0" tabindex="-1" data-focus>Tes dates clés</h2>
+			<div class="timeline-side rise" style="--i:1">
+				<div class="sheet">
+					<ol role="list" class="weeks" data-timeline-list></ol>
+				</div>
+				<button type="button" class="btn btn-solid" data-add-to-calendar>
+					<CalendarPlus aria-hidden="true" className="size-5" />
+					Ajouter à mon agenda
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section {...slide} data-key="urgency" aria-label="Par où commencer" data-skip>
+	<div class="slide-inner">
+		<div class="split split-even">
+			<h2 class="display display-sm rise" style="--i:0" tabindex="-1" data-focus>Par où commencer</h2>
+			<ol role="list" class="steps rise" style="--i:1">
+				<li class="step-card">Contacte d'abord les personnes qui te connaissent déjà : anciens clients, collègues, apporteurs d'affaires.</li>
+				<li class="step-card">Relance les propositions envoyées ces derniers mois.</li>
+				<li class="step-card">
+					<span>
+						Construis une liste ciblée d'entreprises à partir du répertoire SIRENE, sur <a href="https://annuaire-entreprises.data.gouv.fr/">l'Annuaire des Entreprises</a>.
+					</span>
 				</li>
 			</ol>
 		</div>
+	</div>
+</section>
 
-		<div class="wake-up">
-			<h3>À réveiller</h3>
-			<ul>
-				<li><label><input type="checkbox" /> Les clients passés satisfaits</label></li>
-				<li><label><input type="checkbox" /> Les contacts qui t'ont dit « pas maintenant », à rappeler</label></li>
-				<li><label><input type="checkbox" /> Les propositions restées sans réponse</label></li>
-				<li><label><input type="checkbox" /> Une demande de recommandation à ton client actuel</label></li>
-				<li><label><input type="checkbox" /> Une question à ton client actuel sur une deuxième phase ou de la maintenance</label></li>
+<section {...slide} data-key="wake" aria-label="Ta to-do list">
+	<div class="slide-inner">
+		<div class="split split-even">
+			<div class="title-row">
+				<h2 class="display display-sm rise" style="--i:0" tabindex="-1" data-focus>Ta to-do list</h2>
+				<button
+					type="button"
+					class="info-btn rise"
+					style="--i:0"
+					aria-label="Comment utiliser la liste ?"
+					aria-haspopup="dialog"
+					data-modal-open="todo-help"
+				>
+					<Info aria-hidden="true" className="size-6" />
+				</button>
+			</div>
+			<ul role="list" class="wake rise" style="--i:1">
+				{
+					[
+						"Les clients passés satisfaits",
+						"Les contacts qui t'ont dit « pas maintenant », à rappeler",
+						"Les propositions restées sans réponse",
+						"Une demande de recommandation à ton client actuel",
+						"Une question à ton client actuel sur une deuxième phase ou de la maintenance",
+					].map((item) => (
+						<li>
+							<label class="check">
+								<input type="checkbox" class="tick" />
+								<span>{item}</span>
+							</label>
+						</li>
+					))
+				}
 			</ul>
 		</div>
+		<Modal id="todo-help" title="Comment utiliser la liste">
+			<p>
+				Les premières signatures viennent presque toujours de personnes qui te connaissent déjà.
+				Avant de démarcher des inconnus, reprends la liste dans l'ordre : clients passés satisfaits,
+				contacts qui t'ont répondu « pas maintenant », propositions restées sans réponse, puis ton
+				client actuel, à qui tu peux demander une recommandation ou proposer une deuxième phase.
+			</p>
+			<p>
+				Tant que tu es en avance, une personne par semaine suffit. Si tu es en retard, commence par
+				elles cette semaine, puis construis une liste ciblée d'entreprises.
+			</p>
+		</Modal>
+	</div>
+</section>
 
+<section {...slide} data-key="share" aria-label="Emporte ton plan">
+	<div class="slide-inner">
+		<h2 class="display rise" style="--i:0" tabindex="-1" data-focus>Emporte ton plan</h2>
+		<div class="actions rise" style="--i:1">
+			<button type="button" class="btn btn-solid btn-lg" data-copy-link>
+				<LinkIcon aria-hidden="true" className="size-5" />
+				Copier le lien
+			</button>
+			<button type="button" class="btn btn-ghost btn-lg" data-edit>
+				<Pencil aria-hidden="true" className="size-5" />
+				Modifier mes réponses
+			</button>
+		</div>
+		<p class="status rise" style="--i:2" role="status" data-copy-status></p>
 		<CallToAction />
 	</div>
 </section>
 
 <script>
 	import { trackEvent } from "../lib/analytics";
-	import { formatDateFr } from "../lib/dates";
+	import {
+		addDays,
+		addWeeks,
+		compareDates,
+		formatDateFr,
+		type IsoDate,
+		isoWeek,
+		mondayOfWeek,
+	} from "../lib/dates";
 	import { type ActionablePlan, buildIcs } from "../lib/ics";
 	import { shareUrl } from "../lib/share";
 	import type { Input } from "../lib/types";
-	import { costLine, headline, probabilityLine, timeline } from "../lib/wording";
+	import {
+		agree,
+		costParts,
+		countOf,
+		headline,
+		probabilityLine,
+		type TimelineStep,
+		timeline,
+	} from "../lib/wording";
 
 	const COPY_STATUS_MS = 2000;
+	/** Longer runs of weeks without a key date, outside the prospecting window, fold into one line. */
+	const MAX_IDLE_WEEKS = 2;
 
-	const root = document.querySelector<HTMLElement>("#plan-result");
-	if (root) {
+	const make = <K extends keyof HTMLElementTagNameMap>(
+		tag: K,
+		className: string,
+		...children: (Node | string)[]
+	) => {
+		const node = document.createElement(tag);
+		node.className = className;
+		node.append(...children);
+		return node;
+	};
+
+	/** One line per ISO week, from the first key date to the last. */
+	function weekLines(plan: ActionablePlan, input: Input): HTMLLIElement[] {
+		const steps = timeline(plan, input);
+		// Past the last day to open conversations, the weeks to prospect shrink to the current one.
+		const windowEnd = plan.state === "late" ? plan.today : plan.latestOpen;
+		const pace = plan.convToOpen > 0 ? countOf(plan.weeklyPace, "échange") : undefined;
+		const last = mondayOfWeek(steps[steps.length - 1].date);
+		const lines: HTMLLIElement[] = [];
+		let idle: IsoDate[] = [];
+		let next = 0;
+
+		const weekLine = (monday: IsoDate, weekSteps: TimelineStep[], prospecting: boolean) => {
+			const week = isoWeek(monday);
+			const weekNumber = make("span", "", `S${week}`);
+			weekNumber.setAttribute("aria-hidden", "true");
+			const deadline = weekSteps.some(({ date }) => date === plan.signatureBy);
+			return make(
+				"li",
+				`wk${prospecting ? " is-pros" : ""}${deadline ? " is-deadline" : ""}`,
+				make("span", "wk-week", weekNumber, make("span", "sr-only", `Semaine ${week}`)),
+				make(
+					"div",
+					"wk-body",
+					...weekSteps.map(({ date, label }) => {
+						const time = document.createElement("time");
+						time.dateTime = date;
+						time.textContent = formatDateFr(date);
+						return make("span", "", time, ` : ${label}`);
+					}),
+				),
+				make("span", "wk-pace", prospecting && pace ? pace : ""),
+			);
+		};
+
+		const flushIdle = () => {
+			if (idle.length > MAX_IDLE_WEEKS) {
+				lines.push(
+					make(
+						"li",
+						"wk is-idle",
+						make("span", "wk-week"),
+						make("div", "wk-body", countOf(idle.length, "semaine")),
+						make("span", "wk-pace"),
+					),
+				);
+			} else {
+				for (const monday of idle) lines.push(weekLine(monday, [], false));
+			}
+			idle = [];
+		};
+
+		for (
+			let monday = mondayOfWeek(steps[0].date);
+			compareDates(monday, last) <= 0;
+			monday = addWeeks(monday, 1)
+		) {
+			const sunday = addDays(monday, 6);
+			const weekSteps: TimelineStep[] = [];
+			while (next < steps.length && compareDates(steps[next].date, sunday) <= 0) {
+				weekSteps.push(steps[next]);
+				next += 1;
+			}
+			const prospecting =
+				compareDates(monday, windowEnd) <= 0 &&
+				compareDates(sunday, plan.restartShown) >= 0;
+			if (weekSteps.length === 0 && !prospecting) {
+				idle.push(monday);
+				continue;
+			}
+			flushIdle();
+			lines.push(weekLine(monday, weekSteps, prospecting));
+		}
+		flushIdle();
+		return lines;
+	}
+
+	const form = document.querySelector<HTMLFormElement>("#calculator");
+	if (form) {
 		const part = <T extends HTMLElement = HTMLElement>(name: string) => {
-			const element = root.querySelector<T>(`[data-${name}]`);
+			const element = form.querySelector<T>(`[data-${name}]`);
 			if (!element) throw new Error(`Missing [data-${name}]`);
 			return element;
 		};
+		const slideOf = (key: string) => {
+			const slide = form.querySelector<HTMLElement>(`[data-key="${key}"]`);
+			if (!slide) throw new Error(`Missing slide ${key}`);
+			return slide;
+		};
 		const headlineEl = part("headline");
-		const details = part("details");
 		const probability = part("probability");
-		const pace = part("pace");
-		const covered = part("covered");
-		const cost = part("cost");
-		const timelineBlock = part("timeline");
-		const timelineList = part<HTMLOListElement>("timeline-list");
-		const urgency = part("urgency");
+		const ring = part("ring");
+		const ringPercent = part("ring-percent");
 		const proposalsNeeded = part("proposals-needed");
+		const proposalsLabel = part("proposals-label");
+		const convLabel = part("conv-label");
+		const paceLabel = part("pace-label");
 		const convToOpen = part("conv-to-open");
 		const weeklyPace = part("weekly-pace");
+		const pace = part("pace");
+		const covered = part("covered");
+		const costLabel = part("cost-label");
+		const costAmount = part("cost-amount");
+		const costNote = part("cost-note");
+		const costMethod = part("cost-method");
+		const timelineList = part<HTMLOListElement>("timeline-list");
 		const copyLink = part<HTMLButtonElement>("copy-link");
 		const copyStatus = part("copy-status");
 		const addToCalendar = part<HTMLButtonElement>("add-to-calendar");
+		const proposalsSlide = slideOf("proposals");
+		const convSlide = slideOf("conversations");
+		const costSlide = slideOf("cost");
+		const timelineSlide = slideOf("timeline");
+		const urgencySlide = slideOf("urgency");
 		let currentInput: Input | undefined;
 		let actionablePlan: ActionablePlan | undefined;
 		let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
+
+		/** The figure's final value, read by the deck when it counts up. */
+		const setFigure = (element: HTMLElement, value: number) => {
+			element.dataset.count = String(value);
+			element.textContent = String(value);
+		};
 
 		addToCalendar.addEventListener("click", () => {
 			if (!currentInput || !actionablePlan) return;
@@ -118,7 +361,7 @@ import CallToAction from "./CallToAction.astro";
 			trackEvent("ics-telecharge");
 		});
 
-		root.querySelector("[data-cta]")?.addEventListener("click", () => {
+		form.querySelector("[data-cta]")?.addEventListener("click", () => {
 			trackEvent("cta-clic");
 		});
 
@@ -144,162 +387,42 @@ import CallToAction from "./CallToAction.astro";
 
 		document.addEventListener("plan:computed", ({ detail: { input, plan } }) => {
 			currentInput = input;
-			headlineEl.textContent = headline(plan);
-			details.hidden = false;
 
-			proposalsNeeded.textContent = String(plan.proposalsNeeded);
-			convToOpen.textContent = String(plan.convToOpen);
-			weeklyPace.textContent = String(plan.weeklyPace);
+			// A French non-breaking space keeps ":" on the line of the word before.
+			headlineEl.textContent = headline(plan).replace(/ ([:;!?])/g, "\u00a0$1");
+			setFigure(proposalsNeeded, plan.proposalsNeeded);
+			setFigure(convToOpen, plan.convToOpen);
+			setFigure(weeklyPace, plan.weeklyPace);
+			// The labels agree with their figure: "1 proposition", "2 propositions".
+			const proposalsText = `${agree(plan.proposalsNeeded, "Proposition")} à avoir en cours`;
+			proposalsLabel.textContent = proposalsText;
+			proposalsSlide.setAttribute("aria-label", proposalsText);
+			const convText = `${agree(plan.convToOpen, "Échange")} à ouvrir`;
+			convLabel.textContent = convText;
+			convSlide.setAttribute("aria-label", convText);
+			paceLabel.textContent = `${agree(plan.weeklyPace, "Échange")} par semaine`;
 			probability.textContent = probabilityLine(plan);
+			const percent = Math.round(plan.pAtLeastOne * 100);
+			setFigure(ringPercent, percent);
+			ring.style.setProperty("--p", String(percent));
 			pace.hidden = plan.convToOpen === 0;
 			covered.hidden = plan.convToOpen !== 0;
 
-			const costText = costLine(plan);
-			cost.textContent = costText ?? "";
-			cost.hidden = costText === undefined;
+			const cost = costParts(plan);
+			costLabel.textContent = cost?.label ?? "";
+			costAmount.textContent = cost?.amount ?? "";
+			costNote.textContent = cost?.note ?? "";
+			costMethod.replaceChildren(...(cost?.method ?? []).map((text) => make("p", "", text)));
+			costSlide.toggleAttribute("data-skip", cost === undefined);
 
-			const beforeEnd = plan.state === "early" || plan.state === "now";
-			actionablePlan = beforeEnd ? plan : undefined;
-			addToCalendar.hidden = !beforeEnd;
-			timelineBlock.hidden = !beforeEnd;
-			urgency.hidden = beforeEnd;
-			if (beforeEnd) {
-				timelineList.replaceChildren(
-					...timeline(plan, input).map(({ date, label }) => {
-						const item = document.createElement("li");
-						const time = document.createElement("time");
-						time.dateTime = date;
-						time.textContent = formatDateFr(date);
-						item.append(time, ` : ${label}`);
-						return item;
-					}),
-				);
-			}
+			// The key dates and the calendar file need a date still ahead; "Par où commencer" is for those who are late.
+			actionablePlan = plan.state === "gap" ? undefined : plan;
+			timelineSlide.toggleAttribute("data-skip", actionablePlan === undefined);
+			urgencySlide.toggleAttribute(
+				"data-skip",
+				plan.state === "early" || plan.state === "now",
+			);
+			if (actionablePlan) timelineList.replaceChildren(...weekLines(actionablePlan, input));
 		});
 	}
 </script>
-
-<style>
-	.result {
-		margin-block-start: 2.5rem;
-	}
-
-	.headline:empty {
-		display: none;
-	}
-
-	.headline {
-		margin: 0 0 1.5rem;
-		padding: 1rem 1.25rem;
-		border-inline-start: 4px solid var(--accent);
-		background: var(--surface);
-		font-size: 1.25rem;
-		font-weight: 700;
-		text-wrap: pretty;
-	}
-
-	.figures {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-		gap: 1rem;
-		margin: 0 0 1.5rem;
-	}
-
-	.figure {
-		display: flex;
-		flex-direction: column;
-		padding: 1rem;
-		border: 1px solid var(--border);
-		border-radius: 0.5rem;
-		background: var(--surface);
-	}
-
-	.figure[hidden] {
-		display: none;
-	}
-
-	.figure dt {
-		order: 2;
-		color: var(--muted);
-	}
-
-	.figure dd {
-		margin: 0;
-	}
-
-	.figure .figure-value {
-		order: 1;
-		font-size: 2rem;
-		font-weight: 700;
-		line-height: 1.1;
-	}
-
-	.figure .figure-note {
-		order: 3;
-		margin-block-start: 0.5rem;
-		font-size: 0.9rem;
-	}
-
-	.figure--covered dd {
-		font-weight: 600;
-	}
-
-	.cost {
-		margin: 0 0 1.5rem;
-	}
-
-	.timeline,
-	.urgency {
-		padding-inline-start: 1.5rem;
-	}
-
-	.timeline li,
-	.urgency li {
-		margin-block-end: 0.5rem;
-	}
-
-	.timeline time {
-		font-weight: 600;
-	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.75rem;
-		margin-block-end: 1.5rem;
-	}
-
-	.action-status {
-		margin: 0;
-		font-weight: 600;
-	}
-
-	.button-secondary {
-		font: inherit;
-		font-weight: 600;
-		min-block-size: 3rem;
-		padding-inline: 1.25rem;
-		border: 2px solid var(--accent);
-		border-radius: 0.375rem;
-		background: transparent;
-		color: var(--accent);
-		cursor: pointer;
-	}
-
-	.wake-up ul {
-		list-style: none;
-		padding: 0;
-	}
-
-	.wake-up label {
-		display: flex;
-		gap: 0.5rem;
-		align-items: baseline;
-		padding-block: 0.375rem;
-	}
-
-	.wake-up input {
-		accent-color: var(--accent);
-	}
-</style>

@@ -75,6 +75,7 @@ export function computePlan(input: Input, today: IsoDate): Plan {
 			state: "late",
 			delayDays: diffDays(latestOpen, today),
 			gapDays,
+			firstMissionBy: firstMissionIfStartingToday,
 			costGap:
 				dailyRate === undefined
 					? undefined

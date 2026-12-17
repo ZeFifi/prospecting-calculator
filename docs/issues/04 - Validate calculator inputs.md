@@ -7,7 +7,7 @@ As a freelancer using the calculator, I want clear errors on wrong values so tha
 1. `src/lib/validate.ts` exports `validateInput(raw, today)` returning either `{ ok: true, input }` with typed values or `{ ok: false, errors }` keyed by field name.
 2. Fields, defaults and bounds match the table in Notes.
 3. `missionEnd` is required unless `endUnknown` is true, in which case `renewalDate` is required instead and becomes the end date used by the plan.
-4. The end date must be a valid date no earlier than today minus 365 days.
+4. The end date must be a valid date no earlier than today.
 5. Numeric fields accept integers only, and decimals, negatives or values outside their bounds produce an error.
 6. `dailyRate` is optional, and an empty value yields `undefined` with no error.
 7. Any other empty field falls back to its default value.
@@ -24,7 +24,7 @@ As a freelancer using the calculator, I want clear errors on wrong values so tha
 
 | Field | Default | Bounds | French label |
 |---|---|---|---|
-| `missionEnd` | none (required) | valid date, today minus 365 days or later | "Ta mission se termine le" |
+| `missionEnd` | none (required) | valid date, today or later | "Ta mission se termine le" |
 | `endUnknown` | `false` | boolean | "Mission reconductible, pas de date de fin" |
 | `renewalDate` | none (required when `endUnknown`) | same as `missionEnd` | "Date du prochain point de renouvellement" |
 | `signWeeks` | 4 | 1 to 26 | "Entre un premier échange et une signature, il te faut d'habitude … semaines" |

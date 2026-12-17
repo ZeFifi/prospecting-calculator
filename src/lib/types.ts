@@ -62,6 +62,8 @@ export type Plan = PlanBase &
 				state: "late";
 				delayDays: number;
 				gapDays: number;
+				/** Probable first billed day if the restart happens today. */
+				firstMissionBy: IsoDate;
 				costGap: number | undefined;
 		  }
 		| { state: "gap"; firstMissionBy: IsoDate }

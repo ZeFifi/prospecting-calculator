@@ -22,14 +22,14 @@ Le résultat peut être ajouté à ton agenda (fichier `.ics`) ou partagé par u
 
 ## Confidentialité
 
-Tout le calcul se fait dans le navigateur : aucune donnée saisie n'est envoyée ni stockée. La mesure d'audience (GoatCounter) compte des visites et des événements anonymes, sans cookie et sans aucune valeur saisie.
+Tout le calcul se fait dans le navigateur : aucune donnée saisie n'est envoyée ni stockée. La mesure d'audience (PostHog, sans posthog-js) compte des visites et des événements anonymes, sans cookie et sans aucune valeur saisie.
 
 ## Stack
 
 - [Astro](https://astro.build/) en sortie statique, TypeScript strict
 - Vitest pour les tests, Biome pour le lint et le formatage, pnpm
 - Hébergement sur GitHub Pages, déployé par GitHub Actions
-- GoatCounter pour la mesure d'audience
+- PostHog (région EU) pour la mesure d'audience
 
 ## Site
 

@@ -1,10 +1,4 @@
-import {
-	addDays,
-	compareDates,
-	formatDateFr,
-	type IsoDate,
-	parseIsoDate,
-} from "./dates";
+import { compareDates, type IsoDate, parseIsoDate } from "./dates";
 import type {
 	DateField,
 	Input,
@@ -35,14 +29,11 @@ export const NUMBER_RULES = {
 
 export const NUMBER_FIELDS = Object.keys(NUMBER_RULES) as NumberField[];
 
-/** Mission end dates older than this many days are rejected. */
-export const MAX_PAST_DAYS = 365;
-
 const INTEGER = /^\d+$/;
 
+/** An end date can be today at the earliest: the calculator looks forward. */
 export function validateInput(raw: RawInput, today: IsoDate): ValidationResult {
 	const errors: ValidationErrors = {};
-	const earliestEnd = addDays(today, -MAX_PAST_DAYS);
 
 	/** Parsed value, or the field default when empty or invalid (invalid values also record an error). */
 	function readNumber<F extends NumberField>(
@@ -76,8 +67,8 @@ export function validateInput(raw: RawInput, today: IsoDate): ValidationResult {
 			errors[field] = "Date invalide";
 			return undefined;
 		}
-		if (compareDates(date, earliestEnd) < 0) {
-			errors[field] = `Date à partir du ${formatDateFr(earliestEnd)}`;
+		if (compareDates(date, today) < 0) {
+			errors[field] = "La date ne peut pas être dans le passé";
 			return undefined;
 		}
 		return date;

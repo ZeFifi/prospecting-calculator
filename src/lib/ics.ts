@@ -2,8 +2,8 @@ import type { IsoDate } from "./dates";
 import { shareUrl } from "./share";
 import type { Input, Plan } from "./types";
 
-/** Plans that still leave time to act; only they get calendar reminders. */
-export type ActionablePlan = Extract<Plan, { state: "early" | "now" }>;
+/** Plans that still have dates ahead; only they get calendar reminders. */
+export type ActionablePlan = Extract<Plan, { state: "early" | "now" | "late" }>;
 
 const EVENT_HOUR = 9;
 const EVENT_MINUTES = 30;
@@ -77,30 +77,47 @@ type CalendarEvent = { id: string; date: IsoDate; summary: string };
 
 /**
  * iCalendar file with 09:00–09:30 Paris reminders for the restart and the last
- * day to open conversations. Descriptions end with the shareable link built
- * from `input` on `pageUrl`.
+ * day to open conversations; once that day has passed (`late`), for the restart
+ * today and the end of the mission. Descriptions end with the shareable link
+ * built from `input` on `pageUrl`.
  */
 export function buildIcs(
 	plan: ActionablePlan,
 	input: Input,
 	pageUrl: string,
 ): string {
-	const events: CalendarEvent[] = [
-		...(plan.state === "early"
+	const events: CalendarEvent[] =
+		plan.state === "late"
 			? [
 					{
 						id: "restart",
-						date: plan.restartShown,
+						date: plan.today,
 						summary: "Recommencer à prospecter",
 					},
+					{
+						id: "end",
+						date: plan.endDate,
+						summary: input.endUnknown
+							? "Point de renouvellement"
+							: "Fin de mission",
+					},
 				]
-			: []),
-		{
-			id: "latest-open",
-			date: plan.latestOpen,
-			summary: "Dernier jour pour ouvrir de nouveaux échanges",
-		},
-	];
+			: [
+					...(plan.state === "early"
+						? [
+								{
+									id: "restart",
+									date: plan.restartShown,
+									summary: "Recommencer à prospecter",
+								},
+							]
+						: []),
+					{
+						id: "latest-open",
+						date: plan.latestOpen,
+						summary: "Dernier jour pour ouvrir de nouveaux échanges",
+					},
+				];
 	const description = [
 		`Propositions à avoir en cours : ${plan.proposalsNeeded}`,
 		`Échanges à ouvrir : ${plan.convToOpen}`,

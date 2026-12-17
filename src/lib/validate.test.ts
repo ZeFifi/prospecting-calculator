@@ -95,15 +95,15 @@ describe("end date", () => {
 		});
 	});
 
-	it("accepts a date up to 365 days in the past", () => {
-		expect(inputOf({ missionEnd: "2025-12-16" })).toMatchObject({
-			missionEnd: "2025-12-16",
+	it("accepts today", () => {
+		expect(inputOf({ missionEnd: "2026-12-16" })).toMatchObject({
+			missionEnd: "2026-12-16",
 		});
 	});
 
-	it("rejects a date more than 365 days in the past", () => {
-		expect(errorsOf({ missionEnd: "2025-12-15" })).toEqual({
-			missionEnd: "Date à partir du mardi 16 décembre 2025",
+	it("rejects yesterday", () => {
+		expect(errorsOf({ missionEnd: "2026-12-15" })).toEqual({
+			missionEnd: "La date ne peut pas être dans le passé",
 		});
 	});
 
@@ -128,7 +128,7 @@ describe("end date", () => {
 
 	it("applies the same date rules to renewalDate", () => {
 		expect(errorsOf({ endUnknown: true, renewalDate: "2025-01-01" })).toEqual({
-			renewalDate: "Date à partir du mardi 16 décembre 2025",
+			renewalDate: "La date ne peut pas être dans le passé",
 		});
 	});
 

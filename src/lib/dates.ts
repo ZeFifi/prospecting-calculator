@@ -83,6 +83,13 @@ export function mondayOfWeek(date: IsoDate): IsoDate {
 	return addDays(date, -((weekday + 6) % 7));
 }
 
+/** ISO-8601 week number: week 1 holds the year's first Thursday. */
+export function isoWeek(date: IsoDate): number {
+	const thursday = addDays(mondayOfWeek(date), 3);
+	const januaryFirst = `${thursday.slice(0, 4)}-01-01` as IsoDate;
+	return Math.floor(diffDays(januaryFirst, thursday) / 7) + 1;
+}
+
 export function compareDates(a: IsoDate, b: IsoDate): -1 | 0 | 1 {
 	if (a === b) return 0;
 	return a < b ? -1 : 1;
