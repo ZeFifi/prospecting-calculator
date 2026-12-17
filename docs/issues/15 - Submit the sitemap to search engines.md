@@ -5,7 +5,7 @@ As the maintainer, I want search engines to know the sitemap so that every page 
 **Acceptance Criteria:**
 
 1. `https://zefifi.github.io/prospecting-calculator/sitemap-index.xml` is submitted in Google Search Console and Bing Webmaster Tools, and both report it as read without errors.
-2. The three pages (`/`, `/confidentialite/`, `/mentions-legales/`) appear as discovered in Search Console.
+2. The home page (`/`) appears as discovered in Search Console.
 
 **Definition of Done:**
 
