@@ -1453,6 +1453,12 @@
 		background-size: 100% 1px;
 	}
 
+	/* Author links keep their logo and text as is on hover. */
+	.foot-link-plain,
+	.foot-link-plain:hover {
+		background: none;
+	}
+
 	.author {
 		margin: 0;
 		color: var(--color-blue-700);
