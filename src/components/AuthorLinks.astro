@@ -24,10 +24,10 @@ const links = [
 	{
 		links.map(({ label, href, logo }) => (
 			<li>
-				<a class="foot-link foot-link-plain" href={href} rel="me noopener noreferrer">
+				<a class="foot-link" href={href} rel="me noopener noreferrer">
 					<Image
 						src={logo}
-						alt=""
+						alt={`Logo ${label}`}
 						width={40}
 						height={40}
 						class="size-5 rounded bg-white p-0.5"
