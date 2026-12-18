@@ -65,7 +65,7 @@ There is one scheme: blue and white. No dark mode, no theme switch, no yellow, n
 
 Sobriety comes from restraint, not from absence of motion: one typeface, one background, one button shape. The movement is slow and purposeful: words rising out of a mask, a stagger on the answer, a figure counting up, a ring filling to the probability, a grid of dots behind the stage, where soft lights take turns and the dots near the pointer light up.
 
-The UI is plain HTML, CSS and a few small scripts; no client React and no component library.
+The UI is Astro components styled with Tailwind CSS v4 and a few small scripts, rendered at build time. `lucide-react` icons become static SVG at build time: no React hydration and no component library.
 
 **Key Characteristics:**
 - Full-height stage (100svh): header band, segmented progress, slide, navigation.
