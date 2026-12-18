@@ -1,22 +1,40 @@
 ---
-import { BriefcaseBusiness, GitBranch, Newspaper } from "lucide-react";
+import { Image } from "astro:assets";
+import github from "../assets/logos/github.png";
+import linkedin from "../assets/logos/linkedin.png";
+import substack from "../assets/logos/substack.png";
+
+const links = [
+	{
+		label: "LinkedIn",
+		href: "https://www.linkedin.com/in/philippe-pinceloup/",
+		logo: linkedin,
+	},
+	{ label: "GitHub", href: "https://github.com/ZeFifi", logo: github },
+	{
+		label: "Substack",
+		href: "https://codecodecoders.substack.com",
+		logo: substack,
+	},
+];
 ---
 
 <p class="author">Développé par Philippe Pinceloup</p>
 <ul class="flex flex-wrap gap-x-6" aria-label="Philippe Pinceloup en ligne">
-	<li>
-		<a class="foot-link" href="https://www.linkedin.com/in/philippe-pinceloup/" rel="me noopener noreferrer">
-			<BriefcaseBusiness aria-hidden="true" className="size-4" />LinkedIn
-		</a>
-	</li>
-	<li>
-		<a class="foot-link" href="https://github.com/ZeFifi" rel="me noopener noreferrer">
-			<GitBranch aria-hidden="true" className="size-4" />GitHub
-		</a>
-	</li>
-	<li>
-		<a class="foot-link" href="https://codecodecoders.substack.com" rel="me noopener noreferrer">
-			<Newspaper aria-hidden="true" className="size-4" />Substack
-		</a>
-	</li>
+	{
+		links.map(({ label, href, logo }) => (
+			<li>
+				<a class="foot-link" href={href} rel="me noopener noreferrer">
+					<Image
+						src={logo}
+						alt=""
+						width={40}
+						height={40}
+						class="size-5 rounded bg-white p-0.5"
+					/>
+					{label}
+				</a>
+			</li>
+		))
+	}
 </ul>
